@@ -131,13 +131,27 @@ La raison est mécanique : une couleur choisie à l'œil dans un composant est c
 
 **Donc la règle « ne jamais hardcoder une couleur » n'est pas une préférence de style : sur ce projet, une couleur de texte en dur est un défaut d'accessibilité dans tous les cas observés.**
 
-#### État au 28 novembre 2026, après audit complet
+#### Lire la source ne suffit pas : c'est le rendu qui porte le contraste
 
-Toutes les couleurs de texte de `src/` ont été mesurées sur leur fond réel. **Elles passent WCAG AA**, avec une seule exemption, le rouge `#FF0000` du logo YouTube sur la fiche produit, que WCAG 1.4.3 autorise pour le texte appartenant à un logo.
+Un audit par relecture du code **ne peut pas** trouver tous les défauts de contraste, et il a d'abord conclu à tort que tout passait. Deux mécanismes échappent à toute lecture de source :
 
-Il reste des couleurs en dur, mais plus aucune en position de texte : des fonds, des bordures, des dégradés décoratifs, les couleurs d'univers, les médailles du podium, le bleu et le brun de l'échelle des statuts, et les gris d'impression du PDF.
+- **Une couleur déclarée en `rgba`.** Le navigateur aplatit l'alpha sur ce qu'il y a dessous. `rgba(255,255,255,.35)` sur navy devient `#777f89`, soit 2,85 de contraste, et cette valeur n'apparaît nulle part dans le code. 94 nœuds en venaient, dont les libellés de section de la sidebar.
+- **Une `opacity` sur un ancêtre.** Même effet, à distance : l'élément déclare une couleur correcte et s'affiche mélangé au fond.
 
-**Donc un nouveau `#RRGGBB` en position de texte dans un composant est à traiter comme un défaut, pas comme un détail de style.** Le calcul à faire : contraste sur blanc et sur `gray.50`, seuil 4,5 pour du texte, 3 pour une icône.
+D'où la règle : **une couleur de texte ne se déclare ni en `rgba` ni sous une `opacity`.** Pour atténuer un texte, on prend une couleur opaque plus claire ou plus foncée, dont le contraste est calculable. Pour signaler un champ non modifiable, on change son fond, pas l'opacité de son texte.
+
+#### État au 28 novembre 2026, après scan automatisé
+
+`e2e/accessibilite.spec.ts` scanne les 21 routes avec axe-core et **exige zéro violation WCAG 2.1 AA**. Il a été ajouté après avoir relevé 112 violations de contraste qu'aucun des 614 tests Vitest ni des 414 tests Playwright ne voyait.
+
+Deux exclusions, et deux seulement :
+
+- l'`iframe` du lecteur YouTube des flash infos, dont le markup appartient à YouTube et porte 9 violations hors de notre portée ;
+- `[data-logotype]`, le « Diff » et la pastille « PRO » du logo, WCAG 1.4.3 exemptant le texte appartenant à un logo. L'orange de marque `#E89B2E` donne 2,29 sur blanc ; l'amener à 4,5 demanderait `#9C6000`, un brun nettement plus sombre, donc une décision de marque.
+
+**Rien d'autre ne s'exclut. Une violation qui apparaît se corrige, elle ne s'ajoute pas à la liste.**
+
+Le scan neutralise animations et transitions avant de mesurer : sans ça il lit des images intermédiaires, et un fondu à 92 % d'opacité produisait 2 fausses violations.
 
 ### L'échelle des statuts de stock est locale, et vérifiée
 
@@ -379,7 +393,7 @@ Deux ensembles existent dans le repo sans être compilés ni atteignables. Ne pa
 | 8 | Menu Burger + Mon compte + Historique | ✅ Fait |
 | 9 | ~~Scanner caméra (lecture code-barres réelle)~~, **supprimé** | 🚫 Annulé |
 | 10 | ~~PWA avec vite-plugin-pwa (manifest, service worker, icônes)~~, **annulé** | 🚫 Annulé |
-| 11 | Tests + recette fonctionnelle | ✅ Fait (614 tests Vitest, 408 tests Playwright) |
+| 11 | Tests + recette fonctionnelle | ✅ Fait (614 tests Vitest, 416 tests Playwright, dont le scan axe des 21 routes) |
 | 12 | ~~Migration Next.js 14~~, **annulé**, le projet reste sur Vite | 🚫 Annulé |
 | 13 | Déploiement Vercel | ⚠️ État historique : configuration statique présente ; disponibilité d'une URL non vérifiée dans le code courant |
 
