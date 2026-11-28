@@ -24,12 +24,19 @@ const SERIE = MOCK_SERIES[0]
 const seriesOfUniverse = (universe: string) =>
   MOCK_SERIES.filter(serie => serie.univers === universe)
 
+/*
+  Les vignettes se repèrent par data-selection, et non par un aria-label.
+  Elles portaient « Voir la sélection X », qui masquait leur contenu visible
+  (le nom, l'auteur, le nombre de titres) aux lecteurs d'écran : axe le
+  signale en label-content-name-mismatch. Le nom accessible vient donc
+  maintenant du contenu, et les tests s'accrochent à l'identifiant.
+*/
 function tile(page: Page, serie: Serie) {
-  return page.getByRole('button', { name: `Voir la sélection ${serie.nom}` })
+  return page.locator(`[data-selection="${serie.id}"]`)
 }
 
 function tiles(page: Page) {
-  return page.locator('[aria-label^="Voir la sélection"]')
+  return page.locator('[data-selection]')
 }
 
 function filterPill(page: Page, label: string) {

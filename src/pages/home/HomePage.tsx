@@ -2196,6 +2196,7 @@ export function HomePage() {
               <ActionsSubtitle>Éléments nécessitant votre attention</ActionsSubtitle>
             </ActionsLeft>
             <PanelExportBtn
+                      aria-label="Exporter ces données en CSV"
               onClick={() => exportActionsCSV(
                 dashConfig.config.actionCards
                   .filter(c => c.visible)
@@ -2221,7 +2222,7 @@ export function HomePage() {
                     onDrop={() => handleDrop('actionCards', c.id)}
                     onDragEnd={handleDragEnd}
                   >
-                    <CardDragHandle title="Déplacer" aria-label="Déplacer cette carte">
+                    <CardDragHandle title="Déplacer" aria-hidden="true">
                       <IconGrip />
                     </CardDragHandle>
                     <ActionCard
@@ -2333,6 +2334,7 @@ export function HomePage() {
           <KPIExportBar>
             <BtnTooltipWrap>
               <PanelExportBtn
+                      aria-label="Exporter ces données en CSV"
                 onClick={() => exportKPIOnlyCSV(kpi, periodFilter.period, periodFilter.preset)}
               >
                 <IconDownload />
@@ -2357,7 +2359,7 @@ export function HomePage() {
                     onDrop={() => handleDrop('kpiCards', c.id)}
                     onDragEnd={handleDragEnd}
                   >
-                    <CardDragHandle title="Déplacer" aria-label="Déplacer cette carte">
+                    <CardDragHandle title="Déplacer" aria-hidden="true">
                       <IconGrip />
                     </CardDragHandle>
                     <KPITop>
@@ -2499,12 +2501,13 @@ export function HomePage() {
                   onDrop={() => handleDrop('mainPanels', c.id)}
                   onDragEnd={handleDragEnd}
                 >
-                  <CardDragHandle title="Déplacer" aria-label="Déplacer ce panneau">
+                  <CardDragHandle title="Déplacer" aria-hidden="true">
                     <IconGrip />
                   </CardDragHandle>
                   <PanelHeader>
                     <PanelTitle>📈 Évolution des commandes</PanelTitle>
                     <PanelExportBtn
+                      aria-label="Exporter ces données en CSV"
 
                       onClick={() => exportEvolutionCSV(mainChartData, periodFilter.period)}
                     >
@@ -2589,12 +2592,13 @@ export function HomePage() {
                   onDrop={() => handleDrop('mainPanels', c.id)}
                   onDragEnd={handleDragEnd}
                 >
-                  <CardDragHandle title="Déplacer" aria-label="Déplacer ce panneau">
+                  <CardDragHandle title="Déplacer" aria-hidden="true">
                     <IconGrip />
                   </CardDragHandle>
                   <PanelHeader>
                     <PanelTitle>🍩 Répartition achats</PanelTitle>
                     <PanelExportBtn
+                      aria-label="Exporter ces données en CSV"
 
                       onClick={() => exportRepartitionCSV(donutData, periodFilter.period)}
                     >
@@ -2632,12 +2636,13 @@ export function HomePage() {
                   onDrop={() => handleDrop('mainPanels', c.id)}
                   onDragEnd={handleDragEnd}
                 >
-                  <CardDragHandle title="Déplacer" aria-label="Déplacer ce panneau">
+                  <CardDragHandle title="Déplacer" aria-hidden="true">
                     <IconGrip />
                   </CardDragHandle>
                   <PanelHeader>
                     <PanelTitle>🏅 Top éditeurs</PanelTitle>
                     <PanelExportBtn
+                      aria-label="Exporter ces données en CSV"
 
                       onClick={() => exportTopEditeursCSV(topPublishers, periodFilter.period)}
                     >
@@ -2697,12 +2702,13 @@ export function HomePage() {
                   onDrop={() => handleDrop('bottomPanels', c.id)}
                   onDragEnd={handleDragEnd}
                 >
-                  <CardDragHandle title="Déplacer" aria-label="Déplacer ce panneau">
+                  <CardDragHandle title="Déplacer" aria-hidden="true">
                     <IconGrip />
                   </CardDragHandle>
                   <PanelHeader>
                     <PanelTitle>🔗 Suivi des flux EDI</PanelTitle>
                     <PanelExportBtn
+                      aria-label="Exporter ces données en CSV"
 
                       onClick={() => exportEDICSV(ediCounts)}
                     >
@@ -2764,13 +2770,14 @@ export function HomePage() {
                   onDrop={() => handleDrop('bottomPanels', c.id)}
                   onDragEnd={handleDragEnd}
                 >
-                  <CardDragHandle title="Déplacer" aria-label="Déplacer ce panneau">
+                  <CardDragHandle title="Déplacer" aria-hidden="true">
                     <IconGrip />
                   </CardDragHandle>
                   <PanelHeader>
                     <PanelTitle>✨ Nouveautés du mois</PanelTitle>
                     <PanelHeaderRight>
                       <PanelExportBtn
+                      aria-label="Exporter ces données en CSV"
   
                         onClick={() => exportNouveautesCSV(nouveautes)}
                       >

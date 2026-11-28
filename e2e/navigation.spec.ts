@@ -216,7 +216,7 @@ test.describe('Sélections', () => {
 
   test('ouvrir une sélection change l\'URL, et le retour navigateur ramène à la liste', async ({ page }) => {
     await sidebarLink(page, 'Sélections').click()
-    await page.locator('[aria-label^="Voir la sélection"]').first().click()
+    await page.locator('[data-selection]').first().click()
 
     await expect(page).toHaveURL(/\/selections\/.+/)
 

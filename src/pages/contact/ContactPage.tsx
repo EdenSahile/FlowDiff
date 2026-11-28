@@ -114,6 +114,16 @@ const Input = styled.input`
     border-color: ${({ theme }) => theme.colors.primary};
     background-color: ${({ theme }) => theme.colors.white};
   }
+
+  /*
+    Un champ non modifiable se signale par son fond, pas par une opacité sur
+    son texte : une opacité mélange la couleur au fond et baisse le contraste
+    réel, sans que la valeur écrite dans le code le laisse voir.
+  */
+  &:read-only {
+    background-color: ${({ theme }) => theme.colors.gray[100]};
+    cursor: default;
+  }
 `
 
 const Textarea = styled.textarea`
@@ -277,12 +287,12 @@ export function ContactPage() {
       <Card>
         <form onSubmit={handleSubmit}>
           <FieldGroup>
-            <Label>De</Label>
+            <Label htmlFor="expediteur">De</Label>
             <Input
+              id="expediteur"
               type="text"
               value={`${user?.nomLibrairie} (${user?.email})`}
               readOnly
-              style={{ opacity: 0.75 }}
             />
           </FieldGroup>
 

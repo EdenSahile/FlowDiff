@@ -44,6 +44,12 @@ const Text = styled.span<{ $size: WordmarkSize; $onDark: boolean; $responsiveOnD
   `}
 `
 
+/*
+  Orange de la marque FlowDiff, 2,29 de contraste sur blanc. Il reste tel quel
+  et le scan axe l'exclut par son attribut data-logotype : WCAG 1.4.3 exempte
+  le texte qui fait partie d'un logo. L'amener à 4,5 demanderait #9C6000, un
+  brun nettement plus sombre, donc une décision de marque et non technique.
+*/
 const Diff = styled.span`
   color: #E89B2E;
 `
@@ -77,9 +83,9 @@ export function Wordmark({ onDark = false, responsiveOnDark = false, size = 'md'
     <Wrap>
       <Row>
         <Text $size={size} $onDark={onDark} $responsiveOnDark={responsiveOnDark}>
-          Flow<Diff>Diff</Diff>
+          Flow<Diff data-logotype>Diff</Diff>
         </Text>
-        <ProTag $size={size}>PRO</ProTag>
+        <ProTag $size={size} data-logotype>PRO</ProTag>
       </Row>
       {showBaseline && (
         <Baseline $size={size} $onDark={onDark} $responsiveOnDark={responsiveOnDark}>
