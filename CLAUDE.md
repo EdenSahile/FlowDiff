@@ -80,6 +80,7 @@ Palette « Ardoise & Champagne ». Les valeurs ci-dessous sont celles de `theme.
 | Erreur, fond | `errorLight` | `#FDECEA` | Fond des badges d'erreur, porte `error` en texte |
 | Avertissement | `warning` | `#C2410C` | Stock limité, réimpression, alertes EDI, en transit |
 | Avertissement, fond | `warningLight` | `#FFF7ED` | Fond des badges d'avertissement, porte `warning` en texte |
+| Erreur sur navy | `errorOnNavy` | `#FF8A8A` | Déconnexion dans la sidebar et le menu burger, seul rouge lisible sur navy |
 | Succès | `success` | `#226241` | Confirmations, disponibilité, indicateur d'offre |
 | Succès hover | `successHover` | `#1B5E20` | Survol des boutons verts |
 | Succès, fond | `successLight` | `#E6EFE9` | Fond des badges de succès, porte `success` en texte |
@@ -129,6 +130,14 @@ Le constat tient sur tous les cas rencontrés jusqu'au 28 novembre 2026, sans ex
 La raison est mécanique : une couleur choisie à l'œil dans un composant est choisie pour son allure, jamais calculée contre son fond. Le token, lui, a été calculé une fois.
 
 **Donc la règle « ne jamais hardcoder une couleur » n'est pas une préférence de style : sur ce projet, une couleur de texte en dur est un défaut d'accessibilité dans tous les cas observés.**
+
+#### État au 28 novembre 2026, après audit complet
+
+Toutes les couleurs de texte de `src/` ont été mesurées sur leur fond réel. **Elles passent WCAG AA**, avec une seule exemption, le rouge `#FF0000` du logo YouTube sur la fiche produit, que WCAG 1.4.3 autorise pour le texte appartenant à un logo.
+
+Il reste des couleurs en dur, mais plus aucune en position de texte : des fonds, des bordures, des dégradés décoratifs, les couleurs d'univers, les médailles du podium, le bleu et le brun de l'échelle des statuts, et les gris d'impression du PDF.
+
+**Donc un nouveau `#RRGGBB` en position de texte dans un composant est à traiter comme un défaut, pas comme un détail de style.** Le calcul à faire : contraste sur blanc et sur `gray.50`, seuil 4,5 pour du texte, 3 pour une icône.
 
 ### L'échelle des statuts de stock est locale, et vérifiée
 
