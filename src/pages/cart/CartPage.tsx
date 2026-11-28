@@ -194,7 +194,7 @@ const ItemStatutLine = styled.p<{ $variant: 'sur_commande' | 'reimp' }>`
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 11px;
   font-weight: 500;
-  color: ${({ $variant }) => $variant === 'reimp' ? '#B65A00' : '#1C3252'};
+  color: ${({ $variant }) => $variant === 'reimp' ? theme.colors.warning : '#1C3252'};
 `
 
 const ItemIsbn = styled.p`

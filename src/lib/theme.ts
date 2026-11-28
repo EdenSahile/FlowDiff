@@ -36,6 +36,14 @@ export const theme = {
     */
     errorLight:   '#FDECEA',
     successLight: '#E6EFE9',
+    /*
+      Avertissement, le 3e terme de la triade avec error et success. Il
+      manquait, et une vingtaine d'ambres s'étaient éparpillés faute de token :
+      6 fonds pâles et 4 textes pour le même sens. Des 4 textes, #C2410C est le
+      seul à passer WCAG AA, les 3 autres allant de 3,00 à 4,44.
+    */
+    warning:      '#C2410C',
+    warningLight: '#FFF7ED',
 
     gray: {
       50:  '#F8F5EE',

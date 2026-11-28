@@ -72,9 +72,9 @@ const DeliveryBadge = styled.span<{ $status: DesadvDeliveryStatus }>`
   font-size: 0.75rem;
   font-weight: ${({ theme }) => theme.typography.weights.medium};
   background: ${({ $status, theme }) =>
-    $status === 'SOLDE' ? theme.colors.primaryLight : '#FFF7ED'};
+    $status === 'SOLDE' ? theme.colors.primaryLight : theme.colors.warningLight};
   color: ${({ $status, theme }) =>
-    $status === 'SOLDE' ? theme.colors.success : '#C2410C'};
+    $status === 'SOLDE' ? theme.colors.success : theme.colors.warning};
 `
 const ProgressMono = styled.span`
   font-family: ${({ theme }) => theme.typography.fontFamilyMono};

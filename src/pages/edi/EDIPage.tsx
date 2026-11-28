@@ -461,9 +461,9 @@ const DetailBadge = styled.span<{ $variant: 'warning' | 'error' }>`
   font-size: 0.75rem;
   font-weight: ${({ theme }) => theme.typography.weights.semibold};
   background: ${({ $variant, theme }) =>
-    $variant === 'error' ? theme.colors.errorLight : '#FFF7ED'};
+    $variant === 'error' ? theme.colors.errorLight : theme.colors.warningLight};
   color: ${({ $variant, theme }) =>
-    $variant === 'error' ? theme.colors.error : '#C2410C'};
+    $variant === 'error' ? theme.colors.error : theme.colors.warning};
 `
 
 const EyeBtn = styled.button`

@@ -1984,8 +1984,8 @@ export function HomePage() {
     },
     'action-panier': {
       icon: '🛒',
-      iconBg: cartCount === 0 ? '#F3F4F6' : '#FFF7ED',
-      iconColor: cartCount === 0 ? '#9CA3AF' : '#EA580C',
+      iconBg: cartCount === 0 ? '#F3F4F6' : theme.colors.warningLight,
+      iconColor: cartCount === 0 ? '#9CA3AF' : theme.colors.warning,
       count: cartCount,
       label: cartCount === 0 ? 'Panier vide' : cartCount <= 1 ? 'Ouvrage dans le panier' : 'Ouvrages dans le panier',
       route: '/panier',
@@ -1993,7 +1993,7 @@ export function HomePage() {
     },
     'action-commandes': {
       icon: '📋',
-      iconBg: '#FFFBEB', iconColor: '#D97706',
+      iconBg: theme.colors.warningLight, iconColor: theme.colors.warning,
       count: ediCounts.orders, label: ediCounts.orders <= 1 ? 'commande à vérifier' : 'commandes à vérifier',
       route: '/edi?filter=ORDRSP#historique',
     },
@@ -2065,7 +2065,7 @@ export function HomePage() {
     },
     'kpi-delai': {
       icon: '⏱',
-      iconBg: '#FFF7ED', iconColor: '#EA580C',
+      iconBg: theme.colors.warningLight, iconColor: theme.colors.warning,
       label: 'Délai moyen de livraison',
       value: `${kpi.delaiMoyen.toFixed(1).replace('.', ',')} j`,
       trend: compareKpi
@@ -2725,7 +2725,7 @@ export function HomePage() {
                       </div>
                     </EdiStatItem>
                     <EdiStatItem>
-                      <EdiStatIcon $bg="#FFF7ED" $color="#EA580C">📄</EdiStatIcon>
+                      <EdiStatIcon $bg={theme.colors.warningLight} $color={theme.colors.warning}>📄</EdiStatIcon>
                       <div>
                         <EdiStatNum>3</EdiStatNum>
                         <EdiStatLabel>Factures reçues</EdiStatLabel>

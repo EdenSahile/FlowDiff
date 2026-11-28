@@ -8,13 +8,18 @@ import type { StockStatut } from '@/data/mockBooks'
   Palette par statut, source unique du projet. La fiche produit et le filtre
   de disponibilite de la page Fonds en portaient chacun leur copie, avec des
   libelles qui avaient diverge.
+
+  Ces couleurs servent de texte (voir Text plus bas), donc chacune tient les
+  4,5 de contraste que WCAG AA demande, sur blanc comme sur gray.50. Le bleu
+  et le brun n'ont pas de token, l'echelle des statuts etant propre a ce
+  fichier : ils restent ici, et nulle part ailleurs.
 */
 export const STATUT_CONFIG: Record<StockStatut, { label: string; color: string }> = {
   disponible:   { label: 'Disponible',      color: theme.colors.success },
-  stock_limite: { label: 'Stock limité',    color: '#C17E00' },
-  sur_commande: { label: 'Sur commande',    color: '#5B7A9E' },
-  en_reimp:     { label: 'En réimpression', color: '#A07040' },
-  epuise:       { label: 'Épuisé',          color: '#999999' },
+  stock_limite: { label: 'Stock limité',    color: theme.colors.warning },
+  sur_commande: { label: 'Sur commande',    color: '#526E8E' },
+  en_reimp:     { label: 'En réimpression', color: '#8D6338' },
+  epuise:       { label: 'Épuisé',          color: theme.colors.gray[400] },
   rupture:      { label: 'Rupture',         color: theme.colors.error },
 }
 

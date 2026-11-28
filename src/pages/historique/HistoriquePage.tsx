@@ -375,7 +375,7 @@ const ItemStatutLine = styled.div<{ $variant: 'sur_commande' | 'reimp' }>`
   margin-top: 3px;
   font-size: 11px;
   font-weight: 500;
-  color: ${({ $variant }) => $variant === 'reimp' ? '#B65A00' : '#1C3252'};
+  color: ${({ $variant }) => $variant === 'reimp' ? theme.colors.warning : '#1C3252'};
 `
 
 const ItemQtyPrice = styled.div`

@@ -6,7 +6,7 @@ import { RETURN_REASON_LABELS } from '@/data/mockReturns'
 
 const STATUS_CONFIG: Record<ReturnStatus, { label: string; bg: string; text: string }> = {
   pending:     { label: 'En attente',   bg: '#EAEAE6', text: theme.colors.gray[600] },
-  in_transit:  { label: 'En transit',   bg: '#FEF3E2', text: '#B65A00' },
+  in_transit:  { label: 'En transit',   bg: theme.colors.warningLight, text: theme.colors.warning },
   avoir_emis:  { label: 'Avoir émis',   bg: '#EFF4F1', text: theme.colors.success },
   refused:     { label: 'Refusé',       bg: theme.colors.errorLight, text: theme.colors.error },
 }

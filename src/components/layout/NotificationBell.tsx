@@ -204,7 +204,7 @@ const Dot = styled.div<{ $urgent: boolean }>`
 
 /* ── Icônes emoji background par id ── */
 const ICON_BG: Record<NotifId, string> = {
-  panier: '#FFF3CD',
+  panier: theme.colors.warningLight,
   nouveautes: theme.colors.successLight,
   topventes: '#FDE8E8',
 }
