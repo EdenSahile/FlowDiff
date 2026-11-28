@@ -45,22 +45,16 @@ const Text = styled.span<{ $size: WordmarkSize; $onDark: boolean; $responsiveOnD
 `
 
 /*
-  L'or du logo suit son fond, comme partout ailleurs dans le projet : `accent`
-  sur navy, où il donne 5,22, et `accentDark` sur fond clair, où `accent`
-  tomberait à 2,21. Le logo portait un orange de marque à lui, #E89B2E, à 2,29
-  sur blanc. WCAG 1.4.3 l'aurait laissé passer en tant que logotype, mais rien
-  n'obligeait à s'en servir : l'or du thème est lisible et accorde le logo au
-  reste de l'interface, dont l'icône d'onglet.
+  Le logo garde une seule couleur quel que soit son fond, comme toute identité
+  de marque. `brand` donne 5,04 sur navy et 1,88 sur fond clair ; WCAG 1.4.3
+  exempte le texte appartenant à un logo, et le scan axe l'exclut par
+  l'attribut data-logotype porté ici.
 */
-const Diff = styled.span<{ $onDark: boolean; $responsiveOnDark?: boolean }>`
-  color: ${({ $onDark, theme }) => ($onDark ? theme.colors.accent : theme.colors.accentDark)};
-  ${({ $responsiveOnDark, theme }) => $responsiveOnDark && css`
-    color: ${theme.colors.accent};
-    ${mq.md} { color: ${theme.colors.accentDark}; }
-  `}
+const Diff = styled.span`
+  color: ${({ theme }) => theme.colors.brand};
 `
 
-const ProTag = styled.span<{ $size: WordmarkSize; $onDark: boolean; $responsiveOnDark?: boolean }>`
+const ProTag = styled.span<{ $size: WordmarkSize }>`
   font-size: ${({ $size }) => sizes[$size].tagFont};
   font-weight: 700;
   letter-spacing: 2px;
@@ -69,17 +63,8 @@ const ProTag = styled.span<{ $size: WordmarkSize; $onDark: boolean; $responsiveO
   border-radius: ${({ theme }) => theme.radii.sm};
   line-height: 1;
   flex-shrink: 0;
-  color: ${({ $onDark, theme }) => ($onDark ? theme.colors.accent : theme.colors.accentDark)};
-  border: ${({ $size }) => sizes[$size].tagBorder} solid
-    ${({ $onDark, theme }) => ($onDark ? theme.colors.accent : theme.colors.accentDark)};
-  ${({ $responsiveOnDark, theme }) => $responsiveOnDark && css`
-    color: ${theme.colors.accent};
-    border-color: ${theme.colors.accent};
-    ${mq.md} {
-      color: ${theme.colors.accentDark};
-      border-color: ${theme.colors.accentDark};
-    }
-  `}
+  color: ${({ theme }) => theme.colors.brand};
+  border: ${({ $size }) => sizes[$size].tagBorder} solid ${({ theme }) => theme.colors.brand};
 `
 
 /*
@@ -103,9 +88,9 @@ export function Wordmark({ onDark = false, responsiveOnDark = false, size = 'md'
     <Wrap>
       <Row>
         <Text $size={size} $onDark={onDark} $responsiveOnDark={responsiveOnDark}>
-          Flow<Diff $onDark={onDark} $responsiveOnDark={responsiveOnDark}>Diff</Diff>
+          Flow<Diff data-logotype>Diff</Diff>
         </Text>
-        <ProTag $size={size} $onDark={onDark} $responsiveOnDark={responsiveOnDark}>PRO</ProTag>
+        <ProTag $size={size} data-logotype>PRO</ProTag>
       </Row>
       {showBaseline && (
         <Baseline $size={size} $onDark={onDark} $responsiveOnDark={responsiveOnDark}>

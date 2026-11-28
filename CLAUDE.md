@@ -80,6 +80,7 @@ Palette « Ardoise & Champagne ». Les valeurs ci-dessous sont celles de `theme.
 | Erreur, fond | `errorLight` | `#FDECEA` | Fond des badges d'erreur, porte `error` en texte |
 | Avertissement | `warning` | `#C2410C` | Stock limité, réimpression, alertes EDI, en transit |
 | Avertissement, fond | `warningLight` | `#FFF7ED` | Fond des badges d'avertissement, porte `warning` en texte |
+| Orange de marque | `brand` | `#E89B2E` | **Le logo et rien d'autre.** Exempté de contraste par WCAG 1.4.3 |
 | Erreur sur navy | `errorOnNavy` | `#FF8A8A` | Déconnexion dans la sidebar et le menu burger, seul rouge lisible sur navy |
 | Succès | `success` | `#226241` | Confirmations, disponibilité, indicateur d'offre |
 | Succès hover | `successHover` | `#1B5E20` | Survol des boutons verts |
@@ -144,9 +145,12 @@ D'où la règle : **une couleur de texte ne se déclare ni en `rgba` ni sous une
 
 `e2e/accessibilite.spec.ts` scanne les 21 routes avec axe-core et **exige zéro violation WCAG 2.1 AA**. Il a été ajouté après avoir relevé 112 violations de contraste qu'aucun des 614 tests Vitest ni des 414 tests Playwright ne voyait.
 
-**Une seule exclusion** : l'`iframe` du lecteur YouTube des flash infos, dont le markup appartient à YouTube et porte 9 violations hors de notre portée.
+Deux exclusions, et deux seulement :
 
-Le logo n'est pas exclu. Il l'a été un temps, WCAG 1.4.3 exemptant le texte appartenant à un logo, puis son or est passé aux tokens du thème et il tient le seuil comme le reste.
+- l'`iframe` du lecteur YouTube des flash infos, dont le markup appartient à YouTube et porte 9 violations hors de notre portée ;
+- `[data-logotype]`, le « Diff » et la pastille « PRO » du wordmark, qui portent `brand`, l'orange de la marque. **WCAG 1.4.3 exempte le texte appartenant à un logo ou à un nom de marque**, précisément pour qu'une identité n'ait pas à être redessinée. L'exemption s'arrête au logo : la baseline qui le suit est du texte courant et reste vérifiée.
+
+`brand` ne s'emploie que dans le logo. Partout ailleurs, l'or passe par `accent` sur fond sombre et `accentDark` sur fond clair.
 
 **Rien d'autre ne s'exclut. Une violation qui apparaît se corrige, elle ne s'ajoute pas à la liste.**
 
