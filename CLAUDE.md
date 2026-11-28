@@ -78,6 +78,8 @@ Palette « Ardoise & Champagne ». Les valeurs ci-dessous sont celles de `theme.
 | Gris texte 1 | `gray.800` | `#111111` | Texte principal |
 | Erreur | `error` | `#C0392B` | Messages d'erreur, actions destructrices |
 | Erreur, fond | `errorLight` | `#FDECEA` | Fond des badges d'erreur, porte `error` en texte |
+| Avertissement | `warning` | `#C2410C` | Stock limité, réimpression, alertes EDI, en transit |
+| Avertissement, fond | `warningLight` | `#FFF7ED` | Fond des badges d'avertissement, porte `warning` en texte |
 | Succès | `success` | `#226241` | Confirmations, disponibilité, indicateur d'offre |
 | Succès hover | `successHover` | `#1B5E20` | Survol des boutons verts |
 | Succès, fond | `successLight` | `#E6EFE9` | Fond des badges de succès, porte `success` en texte |
@@ -93,6 +95,7 @@ Un badge se compose d'un fond pâle et de la couleur pleine du même nom en text
 |---|---|---|
 | `error` | `errorLight` | 4,76 |
 | `success` | `successLight` | 6,19 |
+| `warning` | `warningLight` | 4,88 |
 | `accentDark` | `accentLight` | 5,78 |
 
 Les fonds pâles manquaient au thème jusqu'au 28 novembre 2026, ce qui explique les 15 valeurs écrites en dur retirées ce jour-là. Un nouveau badge se sert de ces paires ; s'il a besoin d'une teinte qui n'existe pas, le token s'ajoute à `theme.ts` plutôt que la valeur au composant.
@@ -110,6 +113,30 @@ Le projet a porté 8 verts pour un seul sens jusqu'au 28 novembre 2026 : `#2E7D3
 La cause est datable : `#2E7D32` a été écrit le 22 avril 2026, et le token `success` créé le **23 avril**. Le vert ne contredisait pas le token, il le précédait d'un jour, et rien ne l'a rattrapé ensuite. `#16a34a` a en plus traîné un défaut d'accessibilité, servant de couleur de texte à 3,30 de contraste, dont 2 fois en 7 px.
 
 **Règle** : tout vert passe par `success`, `successHover` ou `successLight`. Un vert écrit à la main dans un composant est un bug, même s'il ressemble au bon.
+
+### Une couleur de texte écrite à la main échoue au contraste
+
+Le constat tient sur tous les cas rencontrés jusqu'au 28 novembre 2026, sans exception : **chaque couleur de texte écrite en dur dans un composant échouait à WCAG AA, et chaque token passait.**
+
+| Cas | Valeur en dur | Contraste | Le token qui la remplace |
+|---|---|---|---|
+| L'or des 17 libellés | `accent` en texte | 2,03 | `accentDark`, 6,24 |
+| Tendance à la hausse | `#16a34a` | 3,30 | `success`, 7,26 |
+| Tendance à la baisse | `#DC2626` | 4,44 | `error`, 5,44 |
+| Avertissements | `#EA580C`, `#D97706` | 3,00 à 3,35 | `warning`, 5,18 |
+| 4 des 6 statuts de stock | voir ci-dessous | 2,62 à 4,08 | corrigés |
+
+La raison est mécanique : une couleur choisie à l'œil dans un composant est choisie pour son allure, jamais calculée contre son fond. Le token, lui, a été calculé une fois.
+
+**Donc la règle « ne jamais hardcoder une couleur » n'est pas une préférence de style : sur ce projet, une couleur de texte en dur est un défaut d'accessibilité dans tous les cas observés.**
+
+### L'échelle des statuts de stock est locale, et vérifiée
+
+`STATUT_CONFIG` dans `src/components/ui/StockStatus.tsx` porte les 6 couleurs des statuts, et c'est leur source unique. Elles servent de **texte**, donc elles sont soumises au contraste, ce qui avait été manqué : 4 des 6 échouaient, de 2,62 pour « Épuisé » à 4,08 pour « Sur commande », et les 2 qui passaient étaient exactement les 2 qui employaient un token.
+
+Les 6 passent maintenant, entre 4,76 et 7,26 sur blanc comme sur `gray.50`. Quatre viennent du thème (`success`, `warning`, `gray.400`, `error`) ; le bleu `#526E8E` et le brun `#8D6338` n'ont pas de token, cette échelle leur étant propre, et restent dans ce fichier et nulle part ailleurs.
+
+**Règle** : ajouter un statut demande de calculer son contraste sur blanc et sur `gray.50` avant de choisir sa couleur.
 
 ### Le PDF de facture a sa propre feuille de style
 
