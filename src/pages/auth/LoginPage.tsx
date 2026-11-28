@@ -49,7 +49,7 @@ const Overlay = styled.div`
 `
 
 const Modal = styled.div`
-  background: #fff;
+  background: ${({ theme }) => theme.colors.white};
   border-radius: ${({ theme }) => theme.radii.xl};
   padding: 32px 28px 24px;
   max-width: 360px;
@@ -79,14 +79,14 @@ const ModalTitle = styled.p`
 
 const ModalBody = styled.p`
   font-size: 0.875rem;
-  color: #616161;
+  color: ${({ theme }) => theme.colors.gray[600]};
   line-height: 1.5;
   margin-bottom: 24px;
 `
 
 const ModalClose = styled.button`
   background: ${({ theme }) => theme.colors.navy};
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   padding: 11px 32px;

@@ -384,7 +384,7 @@ const AddBtn = styled.button`
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   background: ${({ theme }) => theme.colors.primary};
-  color: #ffffff;
+  color: ${({ theme }) => theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: ${({ theme }) => theme.typography.sizes.sm};
   font-weight: ${({ theme }) => theme.typography.weights.bold};
@@ -559,7 +559,7 @@ function IconCartFI() {
 /* ── Couleurs univers : palette Forêt & Lin ── */
 const UNIVERSE_COLORS: Record<Universe, string> = {
   'Littérature':     theme.colors.success,   // vert forêt
-  'BD/Mangas':       theme.colors.accent,   // or
+  'BD/Mangas':       theme.colors.accentDark,   // or, en version lisible sur fond clair
   'Jeunesse':        '#4A8C6F',   // vert clair
   'Adulte-pratique': '#8B7355',   // brun lin
 }
@@ -575,7 +575,7 @@ const CATEGORY_COLORS: Record<FlashCategory, { bg: string; text: string }> = {
   'Auteurs':    { bg: theme.colors.accentLight, text: theme.colors.accentDark },
   'Fonds':      { bg: theme.colors.successLight, text: theme.colors.success },
   'Nouveautés': { bg: theme.colors.successLight, text: '#1A4D32' },   // vert profond
-  'FlowDiff':   { bg: '#EAEAE6', text: '#555550' },   // gris neutre
+  'FlowDiff':   { bg: '#EAEAE6', text: theme.colors.gray[600] },   // gris neutre
 }
 
 const CATEGORY_ICON: Record<string, JSX.Element> = {

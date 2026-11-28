@@ -37,15 +37,25 @@ const Text = styled.span<{ $size: WordmarkSize; $onDark: boolean; $responsiveOnD
   font-weight: 800;
   letter-spacing: ${({ $size }) => sizes[$size].letterSpacing};
   line-height: 1;
-  color: ${({ $onDark, theme }) => ($onDark ? '#FAFAF7' : theme.colors.navy)};
+  color: ${({ $onDark, theme }) => ($onDark ? theme.colors.white : theme.colors.navy)};
   ${({ $responsiveOnDark, theme }) => $responsiveOnDark && css`
-    color: #FAFAF7;
+    color: ${theme.colors.white};
     ${mq.md} { color: ${theme.colors.navy}; }
   `}
 `
 
+/*
+  Le logo porte l'or du thème, le même que partout ailleurs dans l'app, et le
+  garde quel que soit son fond : deux ors voisins se remarquaient, notamment
+  sur la page de connexion où le wordmark surplombe des chiffres en `accent`.
+
+  Il donne 5,22 sur navy et 2,21 sur fond clair. Le second est assumé : WCAG
+  1.4.3 exempte le texte appartenant à un logo ou à un nom de marque, et le
+  scan axe l'exclut par l'attribut data-logotype porté ici. L'exemption
+  s'arrête au logo, la baseline en dessous restant du texte courant.
+*/
 const Diff = styled.span`
-  color: #E89B2E;
+  color: ${({ theme }) => theme.colors.accent};
 `
 
 const ProTag = styled.span<{ $size: WordmarkSize }>`
@@ -53,22 +63,27 @@ const ProTag = styled.span<{ $size: WordmarkSize }>`
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #E89B2E;
   padding: ${({ $size }) => sizes[$size].tagPad};
-  border: ${({ $size }) => sizes[$size].tagBorder} solid #E89B2E;
   border-radius: ${({ theme }) => theme.radii.sm};
   line-height: 1;
   flex-shrink: 0;
+  color: ${({ theme }) => theme.colors.accent};
+  border: ${({ $size }) => sizes[$size].tagBorder} solid ${({ theme }) => theme.colors.accent};
 `
 
+/*
+  La baseline était en rgba, donc aplatie par le navigateur sur son fond : son
+  contraste réel n'apparaissait nulle part. Elle prend 2 couleurs opaques,
+  calculables, qui tiennent le seuil sur leur fond respectif.
+*/
 const Baseline = styled.span<{ $size: WordmarkSize; $onDark: boolean; $responsiveOnDark?: boolean }>`
   font-size: ${({ $size }) => sizes[$size].baselineFont};
   font-weight: 500;
   letter-spacing: 0.3px;
-  color: ${({ $onDark }) => ($onDark ? 'rgba(250,250,247,0.7)' : 'rgba(30,58,95,0.7)')};
-  ${({ $responsiveOnDark }) => $responsiveOnDark && css`
-    color: rgba(250,250,247,0.7);
-    ${mq.md} { color: rgba(30,58,95,0.7); }
+  color: ${({ $onDark, theme }) => ($onDark ? theme.colors.mutedOnNavy : theme.colors.gray[600])};
+  ${({ $responsiveOnDark, theme }) => $responsiveOnDark && css`
+    color: ${theme.colors.mutedOnNavy};
+    ${mq.md} { color: ${theme.colors.gray[600]}; }
   `}
 `
 
@@ -77,9 +92,9 @@ export function Wordmark({ onDark = false, responsiveOnDark = false, size = 'md'
     <Wrap>
       <Row>
         <Text $size={size} $onDark={onDark} $responsiveOnDark={responsiveOnDark}>
-          Flow<Diff>Diff</Diff>
+          Flow<Diff data-logotype>Diff</Diff>
         </Text>
-        <ProTag $size={size}>PRO</ProTag>
+        <ProTag $size={size} data-logotype>PRO</ProTag>
       </Row>
       {showBaseline && (
         <Baseline $size={size} $onDark={onDark} $responsiveOnDark={responsiveOnDark}>

@@ -36,7 +36,7 @@ const SidebarBrand = styled.div`
 const BrandText = styled.div`
   font-size: 18px;
   font-weight: 700;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   letter-spacing: -0.3px;
   line-height: 1;
 
@@ -74,7 +74,7 @@ const SectionLabel = styled.div<{ $active?: boolean }>`
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .12em;
-  color: ${({ $active }) => $active ? GOLD : 'rgba(255,255,255,.35)'};
+  color: ${({ $active }) => $active ? GOLD : theme.colors.mutedOnNavy};
   padding: 14px 20px 5px;
   transition: color .15s;
 `
@@ -98,12 +98,12 @@ const StyledNavLink = styled(NavLink)`
   text-decoration: none;
 
   &:hover {
-    color: #fff;
+    color: ${({ theme }) => theme.colors.white};
     background: rgba(255,255,255,.05);
   }
 
   &.active {
-    color: #fff;
+    color: ${({ theme }) => theme.colors.white};
     background: rgba(212,168,67,.12);
     border-left-color: ${GOLD};
     font-weight: 500;
@@ -125,7 +125,7 @@ const LogoutBtn = styled.button`
   background: none;
   border: none;
   cursor: pointer;
-  color: rgba(255, 107, 107, 0.80);
+  color: ${({ theme }) => theme.colors.errorOnNavy};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 12px;
   font-weight: 500;
@@ -134,7 +134,7 @@ const LogoutBtn = styled.button`
   transition: color 0.15s;
   margin-bottom: 10px;
 
-  &:hover { color: #FF6B6B; }
+  &:hover { color: ${({ theme }) => theme.colors.errorOnNavy}; }
 `
 
 const UserBlock = styled.div`
@@ -165,7 +165,7 @@ const UserInfo = styled.div`
 const UserName = styled.div`
   font-size: 12px;
   font-weight: 600;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -173,7 +173,7 @@ const UserName = styled.div`
 
 const UserCode = styled.div`
   font-size: 10px;
-  color: rgba(255,255,255,.4);
+  color: ${({ theme }) => theme.colors.mutedOnNavy};
   margin-top: 1px;
 `
 

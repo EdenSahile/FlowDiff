@@ -8,7 +8,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 /* ── Driver.js style overrides : navy/or cohérent avec le design ── */
 const DriverOverride = createGlobalStyle`
   .driver-popover {
-    background: #2D3A4A !important;
+    background: ${({ theme }) => theme.colors.navy} !important;
     border: 1px solid rgba(212,168,67,0.25) !important;
     border-radius: 12px !important;
     box-shadow: 0 20px 60px rgba(0,0,0,0.45), 0 4px 16px rgba(0,0,0,0.2) !important;
@@ -24,7 +24,7 @@ const DriverOverride = createGlobalStyle`
   .driver-popover-title {
     font-size: 14px !important;
     font-weight: 700 !important;
-    color: #D4A843 !important;
+    color: ${({ theme }) => theme.colors.accent} !important;
     letter-spacing: 0.01em !important;
     line-height: 1.3 !important;
     margin-bottom: 0 !important;
@@ -71,8 +71,8 @@ const DriverOverride = createGlobalStyle`
     padding: 7px 16px !important;
     border-radius: 6px !important;
     border: 1.5px solid rgba(212,168,67,0.6) !important;
-    background: #D4A843 !important;
-    color: #2D3A4A !important;
+    background: ${({ theme }) => theme.colors.accent} !important;
+    color: ${({ theme }) => theme.colors.navy} !important;
     text-shadow: none !important;
     cursor: pointer !important;
     white-space: nowrap !important;
@@ -108,7 +108,7 @@ const DriverOverride = createGlobalStyle`
   }
 
   .driver-popover-arrow {
-    border-color: #2D3A4A !important;
+    border-color: ${({ theme }) => theme.colors.navy} !important;
   }
 
   .driver-popover-arrow-side-top {

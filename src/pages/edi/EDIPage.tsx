@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useSearchParams, useLocation } from 'react-router-dom'
 import styled, { keyframes } from 'styled-components'
+import { theme } from '@/lib/theme'
 import { useAuthContext } from '@/contexts/AuthContext'
 import { useEDI } from '@/contexts/EDIContext'
 import { useOrders } from '@/contexts/OrdersContext'
@@ -223,7 +224,7 @@ const ConnectedLabel = styled.div`
 
 const SyncLabel = styled.div`
   font-size: 0.75rem;
-  color: ${({ theme }) => theme.colors.gray[400]};
+  color: ${({ theme }) => theme.colors.gray[600]};
 `
 
 const MetaRow = styled.div`
@@ -461,9 +462,9 @@ const DetailBadge = styled.span<{ $variant: 'warning' | 'error' }>`
   font-size: 0.75rem;
   font-weight: ${({ theme }) => theme.typography.weights.semibold};
   background: ${({ $variant, theme }) =>
-    $variant === 'error' ? theme.colors.errorLight : '#FFF7ED'};
+    $variant === 'error' ? theme.colors.errorLight : theme.colors.warningLight};
   color: ${({ $variant, theme }) =>
-    $variant === 'error' ? theme.colors.error : '#C2410C'};
+    $variant === 'error' ? theme.colors.error : theme.colors.warning};
 `
 
 const EyeBtn = styled.button`
@@ -825,7 +826,7 @@ export function EDIPage() {
                     ))}
                     {previewRows.length === 0 && (
                       <tr>
-                        <Td colSpan={6} style={{ textAlign: 'center', color: '#6B6B68', padding: '24px' }}>
+                        <Td colSpan={6} style={{ textAlign: 'center', color: theme.colors.gray[400], padding: '24px' }}>
                           {isbnSearch.trim() && activeFilter === 'INVOIC'
                             ? 'Aucun message disponible.'
                             : 'Aucun message pour ce filtre.'}

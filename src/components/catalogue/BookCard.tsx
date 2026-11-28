@@ -17,10 +17,10 @@ import { formatPrice } from '@/lib/format'
 
 const CATEGORY_COLORS: Record<string, { bg: string; text: string }> = {
   'Littérature':     { bg: '#E8EDF3', text: '#1C3252' },
-  'BD/Mangas':       { bg: '#FDEBD0', text: '#C04A00' },
+  'BD/Mangas':       { bg: '#FDEBD0', text: '#9A3C00' },
   'Jeunesse':        { bg: '#F5E8F8', text: '#7B2D8B' },
   'Adulte-pratique': { bg: theme.colors.successLight, text: theme.colors.success },
-  'Autres':          { bg: '#F1EFE8', text: '#5F5E5A' },
+  'Autres':          { bg: '#F1EFE8', text: theme.colors.gray[600] },
 }
 
 /* ══════════════════════════════════════
@@ -89,7 +89,7 @@ const AParaitreBadge = styled.span`
   padding: 2px 8px;
   border-radius: ${({ theme }) => theme.radii.xl};
   background: #E65100;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 10px;
   font-weight: 500;
@@ -299,7 +299,7 @@ const AjouterBtn = styled.button<{ $epuise?: boolean; $added?: boolean }>`
     $epuise ? theme.colors.gray[200]
     : $added  ? theme.colors.success
     : theme.colors.navy};
-  color: ${({ $epuise, theme }) => $epuise ? theme.colors.gray[400] : '#fdfdfd'};
+  color: ${({ $epuise, theme }) => $epuise ? theme.colors.gray[400] : theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 12.5px;
   font-weight: ${({ theme }) => theme.typography.weights.semibold};
@@ -381,7 +381,7 @@ const TopVenteBadge = styled.span`
   padding: 3px 9px;
   border-radius: ${({ theme }) => theme.radii.md};
   background: ${({ theme }) => theme.colors.navy};
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 9px;
   font-weight: 700;

@@ -505,14 +505,14 @@ const CustomizeBtn = styled.button<{ $primary?: boolean }>`
   padding: 6px 12px;
   font-size: 12px;
   font-weight: ${({ $primary }) => $primary ? 600 : 500};
-  color: ${({ $primary, theme }) => $primary ? '#fff' : theme.colors.gray[600]};
+  color: ${({ $primary, theme }) => $primary ? theme.colors.white : theme.colors.gray[600]};
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
   &:hover {
     background: ${({ $primary, theme }) => $primary ? theme.colors.primaryHover : 'white'};
     border-color: ${({ $primary, theme }) => $primary ? theme.colors.primaryHover : theme.colors.navy};
-    color: ${({ $primary, theme }) => $primary ? '#fff' : theme.colors.navy};
+    color: ${({ $primary, theme }) => $primary ? theme.colors.white : theme.colors.navy};
   }
 `
 
@@ -1122,11 +1122,11 @@ function ChartEvolution({
           {/* dot on compare curve */}
           {hoverCmpY !== null && (
             <circle cx={hoverX} cy={hoverCmpY} r="2.5"
-              fill={theme.colors.accent} stroke="#fff" strokeWidth="1" />
+              fill={theme.colors.accent} stroke={theme.colors.white} strokeWidth="1" />
           )}
           {/* dot on main curve */}
           <circle cx={hoverX} cy={hoverY} r="2.5"
-            fill={theme.colors.success} stroke="#fff" strokeWidth="1" />
+            fill={theme.colors.success} stroke={theme.colors.white} strokeWidth="1" />
           {/* tooltip bubble */}
           <rect x={tipX} y={tipY} width={tipW} height={tipH} rx={tipR} ry={tipR}
             fill={theme.colors.navy} opacity="0.92" />
@@ -1431,10 +1431,10 @@ const TopEdTotal = styled.div`
 
 /* ── Nouveautés du mois (panel) ── */
 const UNIVERSE_BADGE_COLOR: Record<string, { bg: string; text: string }> = {
-  'BD/Mangas':       { bg: '#EA580C', text: '#fff' },
-  'Littérature':     { bg: '#166534', text: '#fff' },
-  'Adulte-pratique': { bg: '#7C3AED', text: '#fff' },
-  'Jeunesse':        { bg: '#0369A1', text: '#fff' },
+  'BD/Mangas':       { bg: '#EA580C', text: theme.colors.white },
+  'Littérature':     { bg: '#166534', text: theme.colors.white },
+  'Adulte-pratique': { bg: '#7C3AED', text: theme.colors.white },
+  'Jeunesse':        { bg: '#0369A1', text: theme.colors.white },
 }
 
 const NovelScroll = styled.div`
@@ -1625,7 +1625,7 @@ const ReminderText = styled.div`
 
 const ReminderBtn = styled.button`
   background: ${({ theme }) => theme.colors.navy};
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   padding: 7px 14px;
@@ -1984,8 +1984,8 @@ export function HomePage() {
     },
     'action-panier': {
       icon: '🛒',
-      iconBg: cartCount === 0 ? '#F3F4F6' : '#FFF7ED',
-      iconColor: cartCount === 0 ? '#9CA3AF' : '#EA580C',
+      iconBg: cartCount === 0 ? '#F3F4F6' : theme.colors.warningLight,
+      iconColor: cartCount === 0 ? '#9CA3AF' : theme.colors.warning,
       count: cartCount,
       label: cartCount === 0 ? 'Panier vide' : cartCount <= 1 ? 'Ouvrage dans le panier' : 'Ouvrages dans le panier',
       route: '/panier',
@@ -1993,7 +1993,7 @@ export function HomePage() {
     },
     'action-commandes': {
       icon: '📋',
-      iconBg: '#FFFBEB', iconColor: '#D97706',
+      iconBg: theme.colors.warningLight, iconColor: theme.colors.warning,
       count: ediCounts.orders, label: ediCounts.orders <= 1 ? 'commande à vérifier' : 'commandes à vérifier',
       route: '/edi?filter=ORDRSP#historique',
     },
@@ -2065,7 +2065,7 @@ export function HomePage() {
     },
     'kpi-delai': {
       icon: '⏱',
-      iconBg: '#FFF7ED', iconColor: '#EA580C',
+      iconBg: theme.colors.warningLight, iconColor: theme.colors.warning,
       label: 'Délai moyen de livraison',
       value: `${kpi.delaiMoyen.toFixed(1).replace('.', ',')} j`,
       trend: compareKpi
@@ -2196,6 +2196,7 @@ export function HomePage() {
               <ActionsSubtitle>Éléments nécessitant votre attention</ActionsSubtitle>
             </ActionsLeft>
             <PanelExportBtn
+                      aria-label="Exporter ces données en CSV"
               onClick={() => exportActionsCSV(
                 dashConfig.config.actionCards
                   .filter(c => c.visible)
@@ -2221,7 +2222,7 @@ export function HomePage() {
                     onDrop={() => handleDrop('actionCards', c.id)}
                     onDragEnd={handleDragEnd}
                   >
-                    <CardDragHandle title="Déplacer" aria-label="Déplacer cette carte">
+                    <CardDragHandle title="Déplacer" aria-hidden="true">
                       <IconGrip />
                     </CardDragHandle>
                     <ActionCard
@@ -2257,7 +2258,7 @@ export function HomePage() {
           <BilanHeader>
             <BilanTitleRow>
               <BilanTitle>Tableau de bord</BilanTitle>
-              <CustomizeBtn type="button" style={{ marginTop: '5px', color: '#2d3a4a', borderColor: '#2d3a4a' }} onClick={() => setCustomizerOpen(true)}>
+              <CustomizeBtn type="button" style={{ marginTop: '5px', color: theme.colors.navy, borderColor: theme.colors.navy }} onClick={() => setCustomizerOpen(true)}>
                 <IconLayout /> Personnaliser
               </CustomizeBtn>
             </BilanTitleRow>
@@ -2333,6 +2334,7 @@ export function HomePage() {
           <KPIExportBar>
             <BtnTooltipWrap>
               <PanelExportBtn
+                      aria-label="Exporter ces données en CSV"
                 onClick={() => exportKPIOnlyCSV(kpi, periodFilter.period, periodFilter.preset)}
               >
                 <IconDownload />
@@ -2357,7 +2359,7 @@ export function HomePage() {
                     onDrop={() => handleDrop('kpiCards', c.id)}
                     onDragEnd={handleDragEnd}
                   >
-                    <CardDragHandle title="Déplacer" aria-label="Déplacer cette carte">
+                    <CardDragHandle title="Déplacer" aria-hidden="true">
                       <IconGrip />
                     </CardDragHandle>
                     <KPITop>
@@ -2499,12 +2501,13 @@ export function HomePage() {
                   onDrop={() => handleDrop('mainPanels', c.id)}
                   onDragEnd={handleDragEnd}
                 >
-                  <CardDragHandle title="Déplacer" aria-label="Déplacer ce panneau">
+                  <CardDragHandle title="Déplacer" aria-hidden="true">
                     <IconGrip />
                   </CardDragHandle>
                   <PanelHeader>
                     <PanelTitle>📈 Évolution des commandes</PanelTitle>
                     <PanelExportBtn
+                      aria-label="Exporter ces données en CSV"
 
                       onClick={() => exportEvolutionCSV(mainChartData, periodFilter.period)}
                     >
@@ -2589,12 +2592,13 @@ export function HomePage() {
                   onDrop={() => handleDrop('mainPanels', c.id)}
                   onDragEnd={handleDragEnd}
                 >
-                  <CardDragHandle title="Déplacer" aria-label="Déplacer ce panneau">
+                  <CardDragHandle title="Déplacer" aria-hidden="true">
                     <IconGrip />
                   </CardDragHandle>
                   <PanelHeader>
                     <PanelTitle>🍩 Répartition achats</PanelTitle>
                     <PanelExportBtn
+                      aria-label="Exporter ces données en CSV"
 
                       onClick={() => exportRepartitionCSV(donutData, periodFilter.period)}
                     >
@@ -2632,12 +2636,13 @@ export function HomePage() {
                   onDrop={() => handleDrop('mainPanels', c.id)}
                   onDragEnd={handleDragEnd}
                 >
-                  <CardDragHandle title="Déplacer" aria-label="Déplacer ce panneau">
+                  <CardDragHandle title="Déplacer" aria-hidden="true">
                     <IconGrip />
                   </CardDragHandle>
                   <PanelHeader>
                     <PanelTitle>🏅 Top éditeurs</PanelTitle>
                     <PanelExportBtn
+                      aria-label="Exporter ces données en CSV"
 
                       onClick={() => exportTopEditeursCSV(topPublishers, periodFilter.period)}
                     >
@@ -2697,12 +2702,13 @@ export function HomePage() {
                   onDrop={() => handleDrop('bottomPanels', c.id)}
                   onDragEnd={handleDragEnd}
                 >
-                  <CardDragHandle title="Déplacer" aria-label="Déplacer ce panneau">
+                  <CardDragHandle title="Déplacer" aria-hidden="true">
                     <IconGrip />
                   </CardDragHandle>
                   <PanelHeader>
                     <PanelTitle>🔗 Suivi des flux EDI</PanelTitle>
                     <PanelExportBtn
+                      aria-label="Exporter ces données en CSV"
 
                       onClick={() => exportEDICSV(ediCounts)}
                     >
@@ -2725,7 +2731,7 @@ export function HomePage() {
                       </div>
                     </EdiStatItem>
                     <EdiStatItem>
-                      <EdiStatIcon $bg="#FFF7ED" $color="#EA580C">📄</EdiStatIcon>
+                      <EdiStatIcon $bg={theme.colors.warningLight} $color={theme.colors.warning}>📄</EdiStatIcon>
                       <div>
                         <EdiStatNum>3</EdiStatNum>
                         <EdiStatLabel>Factures reçues</EdiStatLabel>
@@ -2764,13 +2770,14 @@ export function HomePage() {
                   onDrop={() => handleDrop('bottomPanels', c.id)}
                   onDragEnd={handleDragEnd}
                 >
-                  <CardDragHandle title="Déplacer" aria-label="Déplacer ce panneau">
+                  <CardDragHandle title="Déplacer" aria-hidden="true">
                     <IconGrip />
                   </CardDragHandle>
                   <PanelHeader>
                     <PanelTitle>✨ Nouveautés du mois</PanelTitle>
                     <PanelHeaderRight>
                       <PanelExportBtn
+                      aria-label="Exporter ces données en CSV"
   
                         onClick={() => exportNouveautesCSV(nouveautes)}
                       >
@@ -2786,7 +2793,7 @@ export function HomePage() {
                     </NovelArrow>
                     <NovelScroll ref={novelRef}>
                       {nouveautes.map(book => {
-                        const badge = UNIVERSE_BADGE_COLOR[book.universe] ?? { bg: '#6B7280', text: '#fff' }
+                        const badge = UNIVERSE_BADGE_COLOR[book.universe] ?? { bg: '#6B7280', text: theme.colors.white }
                         return (
                           <MiniCard key={book.id} onClick={() => navigate(`/livre/${book.id}`)}>
                             <MiniCoverWrap>

@@ -11,7 +11,7 @@ const Overlay = styled.div`
 `
 
 const Dialog = styled.div`
-  background: #fff;
+  background: ${({ theme }) => theme.colors.white};
   border-radius: ${({ theme }) => theme.radii.xl};
   padding: ${({ theme }) => theme.spacing.xl};
   max-width: 360px;
@@ -51,7 +51,7 @@ const DialogBtn = styled.button<{ $destructive?: boolean }>`
   border: none;
   transition: background .15s, color .15s;
   background: ${({ $destructive, theme }) => $destructive ? theme.colors.error : theme.colors.gray[100]};
-  color: ${({ $destructive, theme }) => $destructive ? '#fff' : theme.colors.gray[600]};
+  color: ${({ $destructive, theme }) => $destructive ? theme.colors.white : theme.colors.gray[600]};
   &:hover { opacity: 0.88; }
   &:focus-visible {
     outline: 2px solid ${({ $destructive, theme }) => $destructive ? theme.colors.error : theme.colors.navy};

@@ -216,7 +216,7 @@ export const BrandName = styled.div`
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 22px;
   font-weight: 700;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   letter-spacing: 0.03em;
   margin-bottom: 4px;
 
@@ -235,7 +235,7 @@ export const BrandHeadline = styled.h1`
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 34px;
   font-weight: 700;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   line-height: 1.22;
   letter-spacing: -0.02em;
   margin-bottom: 16px;

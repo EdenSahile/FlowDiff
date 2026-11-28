@@ -67,7 +67,7 @@ const Tab = styled.button<{ $active: boolean }>`
   border-radius: ${({ theme }) => theme.radii.full};
   border: 1.5px solid ${({ $active, theme }) => $active ? theme.colors.navy : theme.colors.gray[200]};
   background: ${({ $active, theme }) => $active ? theme.colors.navy : 'transparent'};
-  color: ${({ $active, theme }) => $active ? '#fdfdfd' : theme.colors.gray[600]};
+  color: ${({ $active, theme }) => $active ? theme.colors.white : theme.colors.gray[600]};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: ${({ theme }) => theme.typography.sizes.sm};
   font-weight: ${({ theme }) => theme.typography.weights.semibold};
@@ -75,7 +75,7 @@ const Tab = styled.button<{ $active: boolean }>`
   transition: all 0.15s ease;
   &:hover:not([disabled]) {
     border-color: ${({ theme }) => theme.colors.navy};
-    color: ${({ $active, theme }) => $active ? '#fdfdfd' : theme.colors.navy};
+    color: ${({ $active, theme }) => $active ? theme.colors.white : theme.colors.navy};
   }
 `
 
@@ -114,6 +114,16 @@ const Input = styled.input`
     border-color: ${({ theme }) => theme.colors.primary};
     background-color: ${({ theme }) => theme.colors.white};
   }
+
+  /*
+    Un champ non modifiable se signale par son fond, pas par une opacité sur
+    son texte : une opacité mélange la couleur au fond et baisse le contraste
+    réel, sans que la valeur écrite dans le code le laisse voir.
+  */
+  &:read-only {
+    background-color: ${({ theme }) => theme.colors.gray[100]};
+    cursor: default;
+  }
 `
 
 const Textarea = styled.textarea`
@@ -140,7 +150,7 @@ const SendButton = styled.button`
   width: 100%;
   padding: 14px;
   background-color: ${({ theme }) => theme.colors.navy};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   font-size: ${({ theme }) => theme.typography.sizes.md};
@@ -277,12 +287,12 @@ export function ContactPage() {
       <Card>
         <form onSubmit={handleSubmit}>
           <FieldGroup>
-            <Label>De</Label>
+            <Label htmlFor="expediteur">De</Label>
             <Input
+              id="expediteur"
               type="text"
               value={`${user?.nomLibrairie} (${user?.email})`}
               readOnly
-              style={{ opacity: 0.75 }}
             />
           </FieldGroup>
 

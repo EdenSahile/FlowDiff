@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import styled from 'styled-components'
+import { theme } from '@/lib/theme'
 import {
   groupDESADVByOrder,
   type EDIMessage,
@@ -72,9 +73,9 @@ const DeliveryBadge = styled.span<{ $status: DesadvDeliveryStatus }>`
   font-size: 0.75rem;
   font-weight: ${({ theme }) => theme.typography.weights.medium};
   background: ${({ $status, theme }) =>
-    $status === 'SOLDE' ? theme.colors.primaryLight : '#FFF7ED'};
+    $status === 'SOLDE' ? theme.colors.primaryLight : theme.colors.warningLight};
   color: ${({ $status, theme }) =>
-    $status === 'SOLDE' ? theme.colors.success : '#C2410C'};
+    $status === 'SOLDE' ? theme.colors.success : theme.colors.warning};
 `
 const ProgressMono = styled.span`
   font-family: ${({ theme }) => theme.typography.fontFamilyMono};
@@ -147,7 +148,7 @@ export function DesadvGroupedList({ messages, onSelect, isbnFilter }: Props) {
         <tbody>
           {grouped.length === 0 ? (
             <tr>
-              <Td colSpan={5} style={{ textAlign: 'center', color: '#6B6B68', padding: '24px' }}>
+              <Td colSpan={5} style={{ textAlign: 'center', color: theme.colors.gray[400], padding: '24px' }}>
                 {isbnFilter ? 'Aucun message disponible.' : 'Aucune expédition liée à une commande.'}
               </Td>
             </tr>

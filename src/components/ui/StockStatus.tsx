@@ -8,13 +8,18 @@ import type { StockStatut } from '@/data/mockBooks'
   Palette par statut, source unique du projet. La fiche produit et le filtre
   de disponibilite de la page Fonds en portaient chacun leur copie, avec des
   libelles qui avaient diverge.
+
+  Ces couleurs servent de texte (voir Text plus bas), donc chacune tient les
+  4,5 de contraste que WCAG AA demande, sur blanc comme sur gray.50. Le bleu
+  et le brun n'ont pas de token, l'echelle des statuts etant propre a ce
+  fichier : ils restent ici, et nulle part ailleurs.
 */
 export const STATUT_CONFIG: Record<StockStatut, { label: string; color: string }> = {
   disponible:   { label: 'Disponible',      color: theme.colors.success },
-  stock_limite: { label: 'Stock limité',    color: '#C17E00' },
-  sur_commande: { label: 'Sur commande',    color: '#5B7A9E' },
-  en_reimp:     { label: 'En réimpression', color: '#A07040' },
-  epuise:       { label: 'Épuisé',          color: '#999999' },
+  stock_limite: { label: 'Stock limité',    color: theme.colors.warning },
+  sur_commande: { label: 'Sur commande',    color: '#526E8E' },
+  en_reimp:     { label: 'En réimpression', color: '#8D6338' },
+  epuise:       { label: 'Épuisé',          color: theme.colors.gray[400] },
   rupture:      { label: 'Rupture',         color: theme.colors.error },
 }
 
@@ -55,7 +60,7 @@ const Text = styled.span<{ $color: string }>`
 
 const InfoIcon = styled.span`
   font-size: 13px;
-  color: #6B6B68;
+  color: ${({ theme }) => theme.colors.gray[400]};
   cursor: help;
   line-height: 1;
   flex-shrink: 0;
@@ -68,7 +73,7 @@ const Tooltip = styled.div<{ $top: number; $left: number }>`
   left: ${({ $left }) => $left}px;
   transform: translateY(-100%) translateY(-6px);
   background: #1E3A5F;
-  color: #ffffff;
+  color: ${({ theme }) => theme.colors.white};
   font-size: 12px;
   line-height: 1.45;
   padding: 6px 10px;

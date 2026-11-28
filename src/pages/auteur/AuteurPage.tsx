@@ -37,7 +37,7 @@ const BackBtn = styled.button`
   border-radius: ${({ theme }) => theme.radii.full};
   margin-bottom: ${({ theme }) => theme.spacing.lg};
   transition: background 0.15s;
-  &:hover { background: rgba(255,255,255,0.18); color: #fff; }
+  &:hover { background: rgba(255,255,255,0.18); color: ${({ theme }) => theme.colors.white}; }
 `
 
 const AuthorRow = styled.div`
@@ -87,7 +87,7 @@ const AuthorName = styled.h1`
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 26px;
   font-weight: 700;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   line-height: 1.2;
 `
 

@@ -228,7 +228,7 @@ test.describe('Sélection', () => {
 ──────────────────────────────────────────── */
 test.describe('Export CSV', () => {
   test('le bouton Export CSV existe avec le bon label par défaut', async ({ page }) => {
-    const exportBtn = page.locator('button[aria-label="Exporter les factures en CSV"]')
+    const exportBtn = page.getByRole('button', { name: 'Export CSV' })
 
     await expect(exportBtn).toBeVisible()
     await expect(exportBtn).toContainText('Export CSV')
@@ -241,7 +241,7 @@ test.describe('Export CSV', () => {
       await checkboxes.nth(i).click()
     }
 
-    const exportBtn = page.locator('button[aria-label="Exporter les factures en CSV"]')
+    const exportBtn = page.getByRole('button', { name: 'Export CSV' })
 
     await expect(exportBtn).toContainText(`Export CSV (${selectionSize} sélectionnées)`)
   })

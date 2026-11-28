@@ -36,6 +36,34 @@ export const theme = {
     */
     errorLight:   '#FDECEA',
     successLight: '#E6EFE9',
+    /*
+      Avertissement, le 3e terme de la triade avec error et success. Il
+      manquait, et une vingtaine d'ambres s'étaient éparpillés faute de token :
+      6 fonds pâles et 4 textes pour le même sens. Des 4 textes, #C2410C est le
+      seul à passer WCAG AA, les 3 autres allant de 3,00 à 4,44.
+    */
+    warning:      '#C2410C',
+    warningLight: '#FFF7ED',
+    /*
+      Rouge des actions destructrices sur fond navy, sidebar et menu burger.
+      error y est illisible, étant sombre sur sombre, et errorLight désigne
+      déjà le fond pâle des badges. Donne 5,10 de contraste sur navy, contre
+      4,17 pour le #FF6B6B qu'il remplace.
+    */
+    errorOnNavy:  '#FF8A8A',
+    /*
+      Texte secondaire sur fond navy, libellés de section et code client de la
+      sidebar. Ces textes étaient du blanc transparent, rgba(255,255,255,.35)
+      et .40, que le navigateur aplatit en #777f89 et #818992 sur navy, soit
+      2,85 et 3,26 de contraste. Cette valeur est l'équivalent opaque d'un
+      blanc à 54 %, et donne 4,60.
+
+      Une couleur de texte ne se déclare pas en rgba : l'alpha dépend du fond
+      sous elle, donc le contraste réel n'est lisible nulle part dans le code.
+      C'est ce qui a permis à 94 noeuds de passer inaperçus jusqu'au scan axe
+      du 28 novembre 2026.
+    */
+    mutedOnNavy:  '#9EA4AC',
 
     gray: {
       50:  '#F8F5EE',

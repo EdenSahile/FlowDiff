@@ -30,7 +30,7 @@ const sizeStyles = {
 const variantStyles = {
   primary: css`
     background-color: ${({ theme }) => theme.colors.primary};
-    color: #fdfdfd;
+    color: ${({ theme }) => theme.colors.white};
     border: 2px solid ${({ theme }) => theme.colors.primary};
 
     &:hover:not(:disabled) {
@@ -40,7 +40,7 @@ const variantStyles = {
   `,
   secondary: css`
     background-color: ${({ theme }) => theme.colors.navy};
-    color: #fdfdfd;
+    color: ${({ theme }) => theme.colors.white};
     border: 2px solid ${({ theme }) => theme.colors.navy};
 
     &:hover:not(:disabled) {

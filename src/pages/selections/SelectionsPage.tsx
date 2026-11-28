@@ -176,7 +176,7 @@ const FilterPill = styled.button<{ $active: boolean; $variant?: 'prix' | 'offre'
     if ($active) return theme.colors.navy
     return theme.colors.white
   }};
-  color: ${({ $active, theme }) => $active ? '#fdfdfd' : theme.colors.navy};
+  color: ${({ $active, theme }) => $active ? theme.colors.white : theme.colors.navy};
   font-size: ${({ theme }) => theme.typography.sizes.sm};
   font-weight: ${({ theme }) => theme.typography.weights.semibold};
   font-family: ${({ theme }) => theme.typography.fontFamily};
@@ -239,7 +239,7 @@ const SectionTitle = styled.h2`
 
 const SectionCount = styled.span`
   font-size: ${({ theme }) => theme.typography.sizes.xs};
-  color: ${({ theme }) => theme.colors.gray[400]};
+  color: ${({ theme }) => theme.colors.gray[600]};
   font-weight: 600;
   background: ${({ theme }) => theme.colors.gray[100]};
   padding: 2px 8px;
@@ -285,7 +285,7 @@ const ChevronBtn = styled.button<{ $side: 'left' | 'right' }>`
   transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
   &:hover {
     background: ${({ theme }) => theme.colors.navy};
-    color: #fff;
+    color: ${({ theme }) => theme.colors.white};
     box-shadow: 0 4px 20px rgba(30, 58, 95, 0.28);
     transform: translateY(-50%) scale(1.06);
   }
@@ -350,7 +350,7 @@ const TileLabel = styled.div`
 const TileName = styled.div`
   font-size: 13px;
   font-weight: 700;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   line-height: 1.25;
   text-shadow: 0 1px 6px rgba(0,0,0,0.6);
   display: -webkit-box;
@@ -384,7 +384,7 @@ const OffreBadge = styled.div`
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background-color: #43A047;
+  background-color: ${({ theme }) => theme.colors.success};
   box-shadow: 0 0 0 2.5px rgba(255,255,255,0.9), 0 2px 6px rgba(0,0,0,0.25);
   z-index: 3;
 `
@@ -395,7 +395,7 @@ const PrixBadge = styled.div`
   top: 8px;
   left: 8px;
   background: rgba(103, 25, 140, 0.90);
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-size: 9px;
   font-weight: 800;
   padding: 3px 7px;
@@ -507,7 +507,7 @@ const OPInfoTopRow = styled.div`
 
 const OPInfoTag = styled.div`
   background: rgba(0, 0, 0, 0.16);
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.10em;
@@ -606,7 +606,7 @@ const AddToCartBtn = styled.button<{ $added?: boolean }>`
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   background: ${({ $added, theme }) => $added ? theme.colors.success : theme.colors.primary};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   font-size: ${({ theme }) => theme.typography.sizes.xs};
   font-weight: ${({ theme }) => theme.typography.weights.semibold};
   font-family: ${({ theme }) => theme.typography.fontFamily};
@@ -761,7 +761,7 @@ const OPAddBtn = styled.button<{ $added?: boolean }>`
   margin-top: ${({ theme }) => theme.spacing.md};
   padding: 14px 20px;
   background: ${({ $added, theme }) => $added ? theme.colors.success : theme.colors.primary};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   border: none;
   border-radius: ${({ theme }) => theme.radii.lg};
   font-size: ${({ theme }) => theme.typography.sizes.md};
@@ -894,7 +894,7 @@ const AddAllButton = styled.button`
   gap: 6px;
   padding: 10px 18px;
   background: ${({ theme }) => theme.colors.primary};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   border: none;
   border-radius: ${({ theme }) => theme.radii.lg};
   font-size: ${({ theme }) => theme.typography.sizes.sm};
@@ -1108,7 +1108,7 @@ function resolveSerieCoverBook(serie: Serie, books: Book[]): Book | undefined {
 ══════════════════════════════════════════════ */
 function HeroTile({ serie, coverBook, onClick }: { serie: Serie; coverBook?: Book; onClick: () => void }) {
   return (
-    <Tile onClick={onClick} aria-label={`Voir la sélection ${serie.nom}`}>
+    <Tile onClick={onClick} data-selection={serie.id}>
       <CoverWrapper>
         <BookCover
           isbn={coverBook?.isbn ?? ''}
@@ -1468,7 +1468,7 @@ export function SelectionsPage() {
                   </OPTCover>
                   <OPTText>
                     <OPTTitle style={{ color: theme.colors.success }}>{offre.cadeauLabel}</OPTTitle>
-                    <OPTMeta style={{ color: '#4CAF50' }}>Offert au lecteur final</OPTMeta>
+                    <OPTMeta style={{ color: theme.colors.success }}>Offert au lecteur final</OPTMeta>
                   </OPTText>
                   <OPTCell $color={theme.colors.success}>0,00 €</OPTCell>
                   <OPTCell data-col="qty" $color={theme.colors.success}>{nbCadeaux}</OPTCell>

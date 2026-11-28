@@ -104,15 +104,14 @@ test.describe('Affichage', () => {
   })
 
   /*
-    Le panier ne crée que des commandes « Site FlowDiff », l'EDI étant simulé
-    à part. Le compte attendu de chaque pastille se déduit des données.
+    Seul l'EDI porte une pastille. Le site est le canal normal, et le signaler
+    sur chaque ligne ne distinguait rien : la pastille était présente partout.
   */
-  test('chaque commande annonce son canal d\'origine', async ({ page }) => {
-    const fromSite = ordersMatching(order => order.transmissionMode !== 'EDI').length
+  test('seules les commandes EDI annoncent leur canal', async ({ page }) => {
     const fromEdi = ordersMatching(order => order.transmissionMode === 'EDI').length
 
-    await expect(page.getByText('Site FlowDiff', { exact: true })).toHaveCount(fromSite)
     await expect(page.getByText('EDI — simulation', { exact: true })).toHaveCount(fromEdi)
+    await expect(page.getByText('Site FlowDiff', { exact: true })).toHaveCount(0)
   })
 })
 

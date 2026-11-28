@@ -52,7 +52,7 @@ const LOREM_P2 =
 
 const UNIVERSE_STYLES: Record<string, { bg: string; color: string }> = {
   'Littérature':     { bg: '#E8EDF3', color: '#1C3252' },
-  'BD/Mangas':       { bg: '#FDEBD0', color: '#C04A00' },
+  'BD/Mangas':       { bg: '#FDEBD0', color: '#9A3C00' },
   'Jeunesse':        { bg: '#F5E8F8', color: '#7B2D8B' },
   'Adulte-pratique': { bg: theme.colors.successLight, color: theme.colors.success },
 }
@@ -375,7 +375,7 @@ const FormatBtnEl = styled.button<{ $active: boolean }>`
   border: 1.5px solid ${({ $active, theme }) => $active ? theme.colors.navy : 'rgba(42,42,40,.12)'};
   background: ${({ $active, theme }) => $active ? 'rgba(45,58,74,.06)' : theme.colors.white};
   cursor: pointer;
-  box-shadow: ${({ $active }) => $active ? '0 0 0 1px #2D3A4A' : 'none'};
+  box-shadow: ${({ $active, theme }) => $active ? `0 0 0 1px ${theme.colors.navy}` : 'none'};
   text-align: left;
   transition: border-color .15s, background .15s;
   &:hover { border-color: ${({ theme }) => theme.colors.navy}; }
@@ -847,7 +847,7 @@ const ModalOverlay = styled.div`
 `
 
 const ModalBox = styled.div`
-  background: #fff;
+  background: ${({ theme }) => theme.colors.white};
   border-radius: ${({ theme }) => theme.radii.xl};
   box-shadow: 0 24px 64px rgba(10,18,35,0.30);
   display: flex;
@@ -917,7 +917,7 @@ const PdfHeaderTitle = styled.span`
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 13px;
   font-weight: 700;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   letter-spacing: 0.03em;
 `
 
@@ -932,7 +932,7 @@ const ModalCloseBtn = styled.button`
   background: rgba(255,255,255,0.15);
   border: 1px solid rgba(255,255,255,0.25);
   border-radius: ${({ theme }) => theme.radii.md};
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-size: 14px;
   cursor: pointer;
   display: flex;
@@ -956,7 +956,7 @@ const PdfPage = styled.div`
   width: 100%;
   max-width: 520px;
   min-height: 480px;
-  background: #fff;
+  background: ${({ theme }) => theme.colors.white};
   margin: 24px auto;
   border-radius: ${({ theme }) => theme.radii.sm};
   box-shadow: 0 4px 24px rgba(0,0,0,0.15);
@@ -976,7 +976,7 @@ const ArgLabel = styled.p`
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  color: #B5AFA7;
+  color: ${({ theme }) => theme.colors.gray[400]};
   margin-bottom: 16px;
   font-family: ${({ theme }) => theme.typography.fontFamily};
 `
@@ -991,14 +991,14 @@ const ArgTitle = styled.h2`
 
 const ArgAuthor = styled.p`
   font-size: 13px;
-  color: #706A62;
+  color: ${({ theme }) => theme.colors.gray[400]};
   font-style: italic;
   margin-bottom: 4px;
 `
 
 const ArgPublisher = styled.p`
   font-size: 12px;
-  color: #B5AFA7;
+  color: ${({ theme }) => theme.colors.gray[400]};
   font-family: ${({ theme }) => theme.typography.fontFamily};
 `
 
@@ -1017,7 +1017,7 @@ const ArgSectionTitle = styled.p`
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: #B5AFA7;
+  color: ${({ theme }) => theme.colors.gray[400]};
   margin-bottom: 8px;
   font-family: ${({ theme }) => theme.typography.fontFamily};
 `
@@ -1040,7 +1040,7 @@ const ArgMetaLabel = styled.span`
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #B5AFA7;
+  color: ${({ theme }) => theme.colors.gray[400]};
   font-family: ${({ theme }) => theme.typography.fontFamily};
 `
 
@@ -1056,7 +1056,7 @@ const ArgMetaValue = styled.span`
 const InteriorPageNum = styled.p`
   text-align: center;
   font-size: 10px;
-  color: #B5AFA7;
+  color: ${({ theme }) => theme.colors.gray[400]};
   margin-bottom: 28px;
   font-family: ${({ theme }) => theme.typography.fontFamily};
   letter-spacing: 0.08em;
@@ -1104,7 +1104,7 @@ const NavArrow = styled.button<{ $disabled?: boolean }>`
   width: 40px; height: 40px;
   border: 1.5px solid ${({ $disabled, theme }) => $disabled ? '#E6E1DA' : theme.colors.navy};
   border-radius: ${({ theme }) => theme.radii.lg};
-  background: ${({ $disabled }) => $disabled ? '#F5F2EE' : '#fff'};
+  background: ${({ $disabled }) => $disabled ? '#F5F2EE' : theme.colors.white};
   color: ${({ $disabled, theme }) => $disabled ? '#D5CFC7' : theme.colors.navy};
   font-size: 16px;
   font-weight: 700;
@@ -1115,7 +1115,7 @@ const NavArrow = styled.button<{ $disabled?: boolean }>`
   transition: background .12s, border-color .12s;
   &:hover:not([disabled]) {
     background: ${({ theme }) => theme.colors.navy};
-    color: #fff;
+    color: ${({ theme }) => theme.colors.white};
   }
 `
 
@@ -1194,7 +1194,7 @@ const PlayBtn = styled.div`
     width: 0; height: 0;
     border-style: solid;
     border-width: 12px 0 12px 22px;
-    border-color: transparent transparent transparent #fff;
+    border-color: transparent transparent transparent ${({ theme }) => theme.colors.white};
     margin-left: 5px;
   }
 `
@@ -1211,6 +1211,12 @@ const YtBrand = styled.div`
   padding: 3px 8px;
 `
 
+/*
+  Rouge de la marque YouTube, reproduit tel quel. Il reste en dur et sort de
+  l'audit de contraste : WCAG 1.4.3 exempte le texte qui fait partie d'un logo
+  ou d'un nom de marque, et l'altérer dénaturerait la marque citée. Il donne
+  3,99 sur blanc, sous le seuil de 4,5 qui s'appliquerait à tout autre texte.
+*/
 const YtLogo = styled.span`
   font-size: 10px;
   font-weight: 900;
@@ -1265,7 +1271,7 @@ const YtOpenBtn = styled.a`
   gap: 6px;
   padding: 10px 18px;
   background: #FF0000;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   border-radius: ${({ theme }) => theme.radii.md};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 13px;
@@ -1350,7 +1356,7 @@ export function FicheProduitPage() {
   if (bookLoading) {
     return (
       <Page style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
-        <span style={{ color: '#6B6B68', fontFamily: 'Open Sans, sans-serif' }}>Chargement…</span>
+        <span style={{ color: theme.colors.gray[400], fontFamily: 'Open Sans, sans-serif' }}>Chargement…</span>
       </Page>
     )
   }
@@ -1884,7 +1890,7 @@ export function FicheProduitPage() {
             <div style={{ marginTop: 12 }}>
               <SecBtnHoriz
                 onClick={handleContactRep}
-                style={{ width: '100%', height: 38, fontSize: 13, fontWeight: 600, background: theme.colors.navy, color: '#fff', border: 'none', borderRadius: 7, justifyContent: 'center' }}
+                style={{ width: '100%', height: 38, fontSize: 13, fontWeight: 600, background: theme.colors.navy, color: theme.colors.white, border: 'none', borderRadius: 7, justifyContent: 'center' }}
               >
                 ✉️ Contacter mon représentant
               </SecBtnHoriz>

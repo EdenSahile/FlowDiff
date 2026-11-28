@@ -103,7 +103,7 @@ const TitleText = styled.div<{ $fs: number }>`
   font-size: ${({ $fs }) => $fs}px;
   font-weight: 500;
   line-height: 1.2;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;

@@ -150,7 +150,7 @@ const ToggleThumb = styled.span<{ $on: boolean }>`
   left: ${({ $on }) => $on ? '23px' : '3px'};
   width: 18px;
   height: 18px;
-  background-color: #ffffff;
+  background-color: ${({ theme }) => theme.colors.white};
   border-radius: 50%;
   transition: left 0.2s ease;
   border: 1.5px solid rgba(0,0,0,0.12);
@@ -242,7 +242,7 @@ const SaveButton = styled.button`
   width: 100%;
   padding: 14px;
   background-color: ${({ theme }) => theme.colors.navy};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   font-size: ${({ theme }) => theme.typography.sizes.md};

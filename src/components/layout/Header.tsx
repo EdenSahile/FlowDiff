@@ -100,7 +100,7 @@ const BurgerBtn = styled.button`
     display: block;
     width: 100%;
     height: 2px;
-    background: #fff;
+    background: ${({ theme }) => theme.colors.white};
     border-radius: ${({ theme }) => theme.radii.sm};
   }
 
@@ -175,7 +175,7 @@ const SearchInput = styled.input`
   padding: 9px 10px 9px 34px;
   background: transparent;
   border: none;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 13px;
   outline: none;
@@ -285,7 +285,7 @@ const FilterBackdrop = styled.div`
 `
 
 const FilterModal = styled.div`
-  background: #fff;
+  background: ${({ theme }) => theme.colors.white};
   border-radius: ${({ theme }) => theme.radii.xl};
   width: 520px;
   max-width: 100%;
@@ -369,8 +369,8 @@ const Chip = styled.button<{ $active: boolean }>`
   padding: 5px 12px;
   border-radius: ${({ theme }) => theme.radii.xl};
   border: 1.5px solid ${({ $active, theme }) => $active ? theme.colors.navy : theme.colors.gray[200]};
-  background: ${({ $active, theme }) => $active ? theme.colors.navy : '#fff'};
-  color: ${({ $active, theme }) => $active ? '#fdfdfd' : theme.colors.gray[800]};
+  background: ${({ $active, theme }) => $active ? theme.colors.navy : theme.colors.white};
+  color: ${({ $active, theme }) => $active ? theme.colors.white : theme.colors.gray[800]};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 12px;
   font-weight: 400;
@@ -379,7 +379,7 @@ const Chip = styled.button<{ $active: boolean }>`
 
   &:hover:not(:disabled) {
     border-color: ${({ theme }) => theme.colors.navy};
-    color: ${({ $active, theme }) => $active ? '#fdfdfd' : theme.colors.navy};
+    color: ${({ $active, theme }) => $active ? theme.colors.white : theme.colors.navy};
   }
 
   &:disabled {
@@ -428,7 +428,7 @@ const ApplyBtn = styled.button`
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   background: ${({ theme }) => theme.colors.navy};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 13px;
   font-weight: 600;
@@ -481,7 +481,7 @@ const CartBtn = styled.button<{ $hasItems: boolean }>`
   ` : `
     background: transparent;
     border: 1.5px solid rgba(212,168,67,0.5);
-    color: #D4A843;
+    color: ${theme.colors.accent};
     &:hover { background: rgba(212,168,67,0.12); }
   `}
 
@@ -489,7 +489,7 @@ const CartBtn = styled.button<{ $hasItems: boolean }>`
   @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
     background: ${({ theme }) => theme.colors.navy};
     border: none;
-    color: #fff;
+    color: ${({ theme }) => theme.colors.white};
     box-shadow: none;
 
     &:hover { background: ${({ theme }) => theme.colors.primaryHover}; }
@@ -498,7 +498,7 @@ const CartBtn = styled.button<{ $hasItems: boolean }>`
 
 const CartBadge = styled.span`
   background: ${({ theme }) => theme.colors.navy};
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-size: 10px;
   font-weight: 700;
   border-radius: ${({ theme }) => theme.radii.lg};
@@ -532,8 +532,8 @@ const ListsBtn = styled.button<{ $hasLists: boolean }>`
   /* Mobile : style doré */
   ${({ $hasLists }) => $hasLists ? `
     background: rgba(212,168,67,0.15);
-    border: 1.5px solid #D4A843;
-    color: #D4A843;
+    border: 1.5px solid ${theme.colors.accent};
+    color: ${theme.colors.accent};
     &:hover { background: rgba(212,168,67,0.25); }
   ` : `
     background: transparent;
@@ -559,8 +559,8 @@ const ListsBtn = styled.button<{ $hasLists: boolean }>`
       width: auto;
       padding: 0 12px;
       border-color: rgba(212,168,67,0.6);
-      color: #D4A843;
-      &:hover { border-color: #D4A843; color: #D4A843; background: rgba(212,168,67,0.06); }
+      color: ${theme.colors.accent};
+      &:hover { border-color: ${theme.colors.accent}; color: ${theme.colors.accent}; background: rgba(212,168,67,0.06); }
     `}
   }
 `
@@ -586,7 +586,7 @@ const ListsPanel = styled.div<{ $top: number; $right: number }>`
   top: ${({ $top }) => $top}px;
   right: ${({ $right }) => $right}px;
   z-index: 9999;
-  background: #fff;
+  background: ${({ theme }) => theme.colors.white};
   border-radius: 0 0 ${({ theme }) => theme.radii.lg} ${({ theme }) => theme.radii.lg};
   box-shadow: 0 12px 40px rgba(28,58,95,0.20), 0 2px 8px rgba(28,58,95,0.08);
   border: 1px solid rgba(28,58,95,0.08);
@@ -714,7 +714,7 @@ const ListRowDelete = styled.button`
   transition: color 0.12s, background 0.12s;
 
   &:hover {
-    color: #e24b4a;
+    color: ${({ theme }) => theme.colors.error};
     background: rgba(226,75,74,0.08);
   }
 `
@@ -829,7 +829,7 @@ const BookRowRemove = styled.button`
   transition: color 0.12s, background 0.12s;
 
   &:hover {
-    color: #e24b4a;
+    color: ${({ theme }) => theme.colors.error};
     background: rgba(226,75,74,0.08);
   }
 `
@@ -880,8 +880,8 @@ const PrenomChip = styled.button<{ $active: boolean }>`
   padding: 3px 10px;
   border-radius: ${({ theme }) => theme.radii.xl};
   border: 1.5px solid ${({ $active, theme }) => $active ? theme.colors.navy : theme.colors.gray[200]};
-  background: ${({ $active, theme }) => $active ? theme.colors.navy : '#fff'};
-  color: ${({ $active, theme }) => $active ? '#fdfdfd' : theme.colors.gray[600]};
+  background: ${({ $active, theme }) => $active ? theme.colors.navy : theme.colors.white};
+  color: ${({ $active, theme }) => $active ? theme.colors.white : theme.colors.gray[600]};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 11px;
   font-weight: 500;
@@ -891,7 +891,7 @@ const PrenomChip = styled.button<{ $active: boolean }>`
 
   &:hover {
     border-color: ${({ theme }) => theme.colors.navy};
-    color: ${({ $active, theme }) => $active ? '#fdfdfd' : theme.colors.navy};
+    color: ${({ $active, theme }) => $active ? theme.colors.white : theme.colors.navy};
   }
 `
 
@@ -901,7 +901,7 @@ const BookRowCartBtn = styled.button`
   background: ${({ theme }) => theme.colors.navy};
   border: none;
   cursor: pointer;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   border-radius: ${({ theme }) => theme.radii.md};
   flex-shrink: 0;
   transition: background 0.12s;
@@ -921,7 +921,7 @@ const AddAllBtn = styled.button`
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   background: ${({ theme }) => theme.colors.navy};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 12px;
   font-weight: 600;

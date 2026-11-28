@@ -360,7 +360,7 @@ const TopBadge = styled.div<{ $rank: number }>`
   color: ${({ $rank }) =>
     $rank === 1 ? '#5A3A00' :
     $rank === 2 ? '#3A3A3A' :
-                  '#fff'};
+                  theme.colors.white};
 `
 
 const BadgeTop = styled.span`
@@ -462,7 +462,7 @@ const RowAddBtn = styled.button`
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   background: ${({ theme }) => theme.colors.primary};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -492,7 +492,7 @@ const UnivDot = styled.span<{ $color: string }>`
 `
 
 const TrendUp     = styled.span`color: ${({ theme }) => theme.colors.success}; display: inline-flex; align-items: center;`
-const TrendDown   = styled.span`color: #C0392B; display: inline-flex; align-items: center;`
+const TrendDown   = styled.span`color: ${({ theme }) => theme.colors.error}; display: inline-flex; align-items: center;`
 const TrendStable = styled.span`color: ${({ theme }) => theme.colors.gray[400]}; display: inline-flex; align-items: center;`
 
 function IconCart() {

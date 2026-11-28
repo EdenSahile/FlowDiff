@@ -177,7 +177,7 @@ const RefBadge = styled.div`
   padding: 2px 10px;
   border-radius: 10px;
   background: ${({ theme }) => theme.colors.accent};
-  color: ${({ theme }) => theme.colors.white};
+  color: ${({ theme }) => theme.colors.navy};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 11px;
   font-weight: ${({ theme }) => theme.typography.weights.semibold};
@@ -360,7 +360,7 @@ const BookTypeTag = styled.span<{ $type: 'nouveaute' | 'fonds' }>`
   background-color: ${({ $type, theme }) =>
     $type === 'nouveaute' ? theme.colors.accentLight : theme.colors.navyLight};
   color: ${({ $type, theme }) =>
-    $type === 'nouveaute' ? theme.colors.accent : theme.colors.navy};
+    $type === 'nouveaute' ? theme.colors.accentDark : theme.colors.navy};
   letter-spacing: 0.02em;
   flex-shrink: 0;
 `
@@ -375,7 +375,7 @@ const ItemStatutLine = styled.div<{ $variant: 'sur_commande' | 'reimp' }>`
   margin-top: 3px;
   font-size: 11px;
   font-weight: 500;
-  color: ${({ $variant }) => $variant === 'reimp' ? '#B65A00' : '#1C3252'};
+  color: ${({ $variant }) => $variant === 'reimp' ? theme.colors.warning : '#1C3252'};
 `
 
 const ItemQtyPrice = styled.div`
@@ -421,7 +421,7 @@ const DupliquerButton = styled.button<{ $done?: boolean }>`
   gap: 6px;
   padding: 8px 16px;
   background-color: ${({ $done, theme }) => $done ? theme.colors.success : theme.colors.primary};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   font-size: ${({ theme }) => theme.typography.sizes.sm};

@@ -112,7 +112,7 @@ const NavItem = styled.button<{ $danger?: boolean }>`
   background: none;
   border: none;
   color: ${({ $danger, theme }) =>
-    $danger ? '#FF6B6B' : theme.colors.white};
+    $danger ? theme.colors.errorOnNavy : theme.colors.white};
   font-size: ${({ theme }) => theme.typography.sizes.md};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   cursor: pointer;
