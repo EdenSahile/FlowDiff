@@ -714,7 +714,7 @@ const ListRowDelete = styled.button`
   transition: color 0.12s, background 0.12s;
 
   &:hover {
-    color: #e24b4a;
+    color: ${({ theme }) => theme.colors.error};
     background: rgba(226,75,74,0.08);
   }
 `
@@ -829,7 +829,7 @@ const BookRowRemove = styled.button`
   transition: color 0.12s, background 0.12s;
 
   &:hover {
-    color: #e24b4a;
+    color: ${({ theme }) => theme.colors.error};
     background: rgba(226,75,74,0.08);
   }
 `

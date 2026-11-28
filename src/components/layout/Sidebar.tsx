@@ -134,7 +134,7 @@ const LogoutBtn = styled.button`
   transition: color 0.15s;
   margin-bottom: 10px;
 
-  &:hover { color: #FF6B6B; }
+  &:hover { color: ${({ theme }) => theme.colors.errorOnNavy}; }
 `
 
 const UserBlock = styled.div`

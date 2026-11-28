@@ -44,6 +44,13 @@ export const theme = {
     */
     warning:      '#C2410C',
     warningLight: '#FFF7ED',
+    /*
+      Rouge des actions destructrices sur fond navy, sidebar et menu burger.
+      error y est illisible, étant sombre sur sombre, et errorLight désigne
+      déjà le fond pâle des badges. Donne 5,10 de contraste sur navy, contre
+      4,17 pour le #FF6B6B qu'il remplace.
+    */
+    errorOnNavy:  '#FF8A8A',
 
     gray: {
       50:  '#F8F5EE',

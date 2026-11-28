@@ -1211,6 +1211,12 @@ const YtBrand = styled.div`
   padding: 3px 8px;
 `
 
+/*
+  Rouge de la marque YouTube, reproduit tel quel. Il reste en dur et sort de
+  l'audit de contraste : WCAG 1.4.3 exempte le texte qui fait partie d'un logo
+  ou d'un nom de marque, et l'altérer dénaturerait la marque citée. Il donne
+  3,99 sur blanc, sous le seuil de 4,5 qui s'appliquerait à tout autre texte.
+*/
 const YtLogo = styled.span`
   font-size: 10px;
   font-weight: 900;

@@ -384,7 +384,7 @@ const OffreBadge = styled.div`
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background-color: #43A047;
+  background-color: ${({ theme }) => theme.colors.success};
   box-shadow: 0 0 0 2.5px rgba(255,255,255,0.9), 0 2px 6px rgba(0,0,0,0.25);
   z-index: 3;
 `
@@ -1468,7 +1468,7 @@ export function SelectionsPage() {
                   </OPTCover>
                   <OPTText>
                     <OPTTitle style={{ color: theme.colors.success }}>{offre.cadeauLabel}</OPTTitle>
-                    <OPTMeta style={{ color: '#4CAF50' }}>Offert au lecteur final</OPTMeta>
+                    <OPTMeta style={{ color: theme.colors.success }}>Offert au lecteur final</OPTMeta>
                   </OPTText>
                   <OPTCell $color={theme.colors.success}>0,00 €</OPTCell>
                   <OPTCell data-col="qty" $color={theme.colors.success}>{nbCadeaux}</OPTCell>
