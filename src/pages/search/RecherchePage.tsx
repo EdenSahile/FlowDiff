@@ -142,7 +142,7 @@ const FilterChip = styled.button<{ $active: boolean }>`
   border-radius: ${({ theme }) => theme.radii.xl};
   border: 1.5px solid ${({ $active, theme }) => $active ? theme.colors.navy : theme.colors.gray[200]};
   background: ${({ $active, theme }) => $active ? theme.colors.navy : theme.colors.white};
-  color: ${({ $active, theme }) => $active ? '#fdfdfd' : theme.colors.navy};
+  color: ${({ $active, theme }) => $active ? theme.colors.white : theme.colors.navy};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 12px;
   font-weight: 600;
@@ -326,7 +326,7 @@ const ContactRepBtn = styled.button`
   border: none;
   border-radius: ${({ theme }) => theme.radii.lg};
   background: ${({ theme }) => theme.colors.navy};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 14px;
   font-weight: 700;

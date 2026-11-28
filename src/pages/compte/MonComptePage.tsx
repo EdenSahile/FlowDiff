@@ -190,7 +190,7 @@ const ReliquatBadge = styled.span<{ $accepted: boolean }>`
   font-size: 13px;
   font-weight: 700;
   background: ${({ $accepted }) => $accepted ? 'rgba(46,125,50,0.10)' : 'rgba(107,107,104,0.10)'};
-  color: ${({ $accepted }) => $accepted ? theme.colors.success : '#6B6B68'};
+  color: ${({ $accepted }) => $accepted ? theme.colors.success : theme.colors.gray[400]};
   border: 1px solid ${({ $accepted }) => $accepted ? 'rgba(46,125,50,0.25)' : 'rgba(107,107,104,0.20)'};
 `
 

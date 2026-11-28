@@ -176,7 +176,7 @@ const FilterPill = styled.button<{ $active: boolean; $variant?: 'prix' | 'offre'
     if ($active) return theme.colors.navy
     return theme.colors.white
   }};
-  color: ${({ $active, theme }) => $active ? '#fdfdfd' : theme.colors.navy};
+  color: ${({ $active, theme }) => $active ? theme.colors.white : theme.colors.navy};
   font-size: ${({ theme }) => theme.typography.sizes.sm};
   font-weight: ${({ theme }) => theme.typography.weights.semibold};
   font-family: ${({ theme }) => theme.typography.fontFamily};
@@ -606,7 +606,7 @@ const AddToCartBtn = styled.button<{ $added?: boolean }>`
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   background: ${({ $added, theme }) => $added ? theme.colors.success : theme.colors.primary};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   font-size: ${({ theme }) => theme.typography.sizes.xs};
   font-weight: ${({ theme }) => theme.typography.weights.semibold};
   font-family: ${({ theme }) => theme.typography.fontFamily};
@@ -761,7 +761,7 @@ const OPAddBtn = styled.button<{ $added?: boolean }>`
   margin-top: ${({ theme }) => theme.spacing.md};
   padding: 14px 20px;
   background: ${({ $added, theme }) => $added ? theme.colors.success : theme.colors.primary};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   border: none;
   border-radius: ${({ theme }) => theme.radii.lg};
   font-size: ${({ theme }) => theme.typography.sizes.md};
@@ -894,7 +894,7 @@ const AddAllButton = styled.button`
   gap: 6px;
   padding: 10px 18px;
   background: ${({ theme }) => theme.colors.primary};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   border: none;
   border-radius: ${({ theme }) => theme.radii.lg};
   font-size: ${({ theme }) => theme.typography.sizes.sm};

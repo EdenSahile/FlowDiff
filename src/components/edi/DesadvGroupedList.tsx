@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import styled from 'styled-components'
+import { theme } from '@/lib/theme'
 import {
   groupDESADVByOrder,
   type EDIMessage,
@@ -147,7 +148,7 @@ export function DesadvGroupedList({ messages, onSelect, isbnFilter }: Props) {
         <tbody>
           {grouped.length === 0 ? (
             <tr>
-              <Td colSpan={5} style={{ textAlign: 'center', color: '#6B6B68', padding: '24px' }}>
+              <Td colSpan={5} style={{ textAlign: 'center', color: theme.colors.gray[400], padding: '24px' }}>
                 {isbnFilter ? 'Aucun message disponible.' : 'Aucune expédition liée à une commande.'}
               </Td>
             </tr>

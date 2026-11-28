@@ -1598,13 +1598,13 @@ export function CartPage() {
                   <OPRow style={{ minHeight: 32, borderTop: 'none', background: '#FAFAF8' }}>
                     <OPCover />
                     <OPText>
-                      <OPRowMeta style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#B5AFA7' }}>
+                      <OPRowMeta style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: theme.colors.gray[400] }}>
                         Titre / Article
                       </OPRowMeta>
                     </OPText>
-                    <OPCell style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#B5AFA7' }}>Prix unit.</OPCell>
-                    <OPCell style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#B5AFA7', textAlign: 'center' }}>Qté</OPCell>
-                    <OPCell style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: '#B5AFA7' }}>Total</OPCell>
+                    <OPCell style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: theme.colors.gray[400] }}>Prix unit.</OPCell>
+                    <OPCell style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: theme.colors.gray[400], textAlign: 'center' }}>Qté</OPCell>
+                    <OPCell style={{ fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: theme.colors.gray[400] }}>Total</OPCell>
                   </OPRow>
 
                   {op.books.map(({ book, quantity }) => (

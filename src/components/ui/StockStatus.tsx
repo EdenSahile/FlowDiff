@@ -60,7 +60,7 @@ const Text = styled.span<{ $color: string }>`
 
 const InfoIcon = styled.span`
   font-size: 13px;
-  color: #6B6B68;
+  color: ${({ theme }) => theme.colors.gray[400]};
   cursor: help;
   line-height: 1;
   flex-shrink: 0;

@@ -976,7 +976,7 @@ const ArgLabel = styled.p`
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  color: #B5AFA7;
+  color: ${({ theme }) => theme.colors.gray[400]};
   margin-bottom: 16px;
   font-family: ${({ theme }) => theme.typography.fontFamily};
 `
@@ -991,14 +991,14 @@ const ArgTitle = styled.h2`
 
 const ArgAuthor = styled.p`
   font-size: 13px;
-  color: #706A62;
+  color: ${({ theme }) => theme.colors.gray[400]};
   font-style: italic;
   margin-bottom: 4px;
 `
 
 const ArgPublisher = styled.p`
   font-size: 12px;
-  color: #B5AFA7;
+  color: ${({ theme }) => theme.colors.gray[400]};
   font-family: ${({ theme }) => theme.typography.fontFamily};
 `
 
@@ -1017,7 +1017,7 @@ const ArgSectionTitle = styled.p`
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: #B5AFA7;
+  color: ${({ theme }) => theme.colors.gray[400]};
   margin-bottom: 8px;
   font-family: ${({ theme }) => theme.typography.fontFamily};
 `
@@ -1040,7 +1040,7 @@ const ArgMetaLabel = styled.span`
   font-size: 9px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #B5AFA7;
+  color: ${({ theme }) => theme.colors.gray[400]};
   font-family: ${({ theme }) => theme.typography.fontFamily};
 `
 
@@ -1056,7 +1056,7 @@ const ArgMetaValue = styled.span`
 const InteriorPageNum = styled.p`
   text-align: center;
   font-size: 10px;
-  color: #B5AFA7;
+  color: ${({ theme }) => theme.colors.gray[400]};
   margin-bottom: 28px;
   font-family: ${({ theme }) => theme.typography.fontFamily};
   letter-spacing: 0.08em;
@@ -1350,7 +1350,7 @@ export function FicheProduitPage() {
   if (bookLoading) {
     return (
       <Page style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
-        <span style={{ color: '#6B6B68', fontFamily: 'Open Sans, sans-serif' }}>Chargement…</span>
+        <span style={{ color: theme.colors.gray[400], fontFamily: 'Open Sans, sans-serif' }}>Chargement…</span>
       </Page>
     )
   }

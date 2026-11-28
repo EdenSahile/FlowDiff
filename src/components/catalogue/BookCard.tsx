@@ -20,7 +20,7 @@ const CATEGORY_COLORS: Record<string, { bg: string; text: string }> = {
   'BD/Mangas':       { bg: '#FDEBD0', text: '#C04A00' },
   'Jeunesse':        { bg: '#F5E8F8', text: '#7B2D8B' },
   'Adulte-pratique': { bg: theme.colors.successLight, text: theme.colors.success },
-  'Autres':          { bg: '#F1EFE8', text: '#5F5E5A' },
+  'Autres':          { bg: '#F1EFE8', text: theme.colors.gray[600] },
 }
 
 /* ══════════════════════════════════════
@@ -299,7 +299,7 @@ const AjouterBtn = styled.button<{ $epuise?: boolean; $added?: boolean }>`
     $epuise ? theme.colors.gray[200]
     : $added  ? theme.colors.success
     : theme.colors.navy};
-  color: ${({ $epuise, theme }) => $epuise ? theme.colors.gray[400] : '#fdfdfd'};
+  color: ${({ $epuise, theme }) => $epuise ? theme.colors.gray[400] : theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 12.5px;
   font-weight: ${({ theme }) => theme.typography.weights.semibold};

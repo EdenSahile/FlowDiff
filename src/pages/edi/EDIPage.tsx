@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useSearchParams, useLocation } from 'react-router-dom'
 import styled, { keyframes } from 'styled-components'
+import { theme } from '@/lib/theme'
 import { useAuthContext } from '@/contexts/AuthContext'
 import { useEDI } from '@/contexts/EDIContext'
 import { useOrders } from '@/contexts/OrdersContext'
@@ -825,7 +826,7 @@ export function EDIPage() {
                     ))}
                     {previewRows.length === 0 && (
                       <tr>
-                        <Td colSpan={6} style={{ textAlign: 'center', color: '#6B6B68', padding: '24px' }}>
+                        <Td colSpan={6} style={{ textAlign: 'center', color: theme.colors.gray[400], padding: '24px' }}>
                           {isbnSearch.trim() && activeFilter === 'INVOIC'
                             ? 'Aucun message disponible.'
                             : 'Aucun message pour ce filtre.'}

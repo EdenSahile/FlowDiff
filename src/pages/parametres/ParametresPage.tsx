@@ -242,7 +242,7 @@ const SaveButton = styled.button`
   width: 100%;
   padding: 14px;
   background-color: ${({ theme }) => theme.colors.navy};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   font-size: ${({ theme }) => theme.typography.sizes.md};

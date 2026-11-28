@@ -79,7 +79,7 @@ const ModalTitle = styled.p`
 
 const ModalBody = styled.p`
   font-size: 0.875rem;
-  color: #616161;
+  color: ${({ theme }) => theme.colors.gray[600]};
   line-height: 1.5;
   margin-bottom: 24px;
 `

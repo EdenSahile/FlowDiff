@@ -462,7 +462,7 @@ const RowAddBtn = styled.button`
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   background: ${({ theme }) => theme.colors.primary};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   cursor: pointer;
   display: flex;
   align-items: center;

@@ -370,7 +370,7 @@ const Chip = styled.button<{ $active: boolean }>`
   border-radius: ${({ theme }) => theme.radii.xl};
   border: 1.5px solid ${({ $active, theme }) => $active ? theme.colors.navy : theme.colors.gray[200]};
   background: ${({ $active, theme }) => $active ? theme.colors.navy : theme.colors.white};
-  color: ${({ $active, theme }) => $active ? '#fdfdfd' : theme.colors.gray[800]};
+  color: ${({ $active, theme }) => $active ? theme.colors.white : theme.colors.gray[800]};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 12px;
   font-weight: 400;
@@ -379,7 +379,7 @@ const Chip = styled.button<{ $active: boolean }>`
 
   &:hover:not(:disabled) {
     border-color: ${({ theme }) => theme.colors.navy};
-    color: ${({ $active, theme }) => $active ? '#fdfdfd' : theme.colors.navy};
+    color: ${({ $active, theme }) => $active ? theme.colors.white : theme.colors.navy};
   }
 
   &:disabled {
@@ -428,7 +428,7 @@ const ApplyBtn = styled.button`
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   background: ${({ theme }) => theme.colors.navy};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 13px;
   font-weight: 600;
@@ -881,7 +881,7 @@ const PrenomChip = styled.button<{ $active: boolean }>`
   border-radius: ${({ theme }) => theme.radii.xl};
   border: 1.5px solid ${({ $active, theme }) => $active ? theme.colors.navy : theme.colors.gray[200]};
   background: ${({ $active, theme }) => $active ? theme.colors.navy : theme.colors.white};
-  color: ${({ $active, theme }) => $active ? '#fdfdfd' : theme.colors.gray[600]};
+  color: ${({ $active, theme }) => $active ? theme.colors.white : theme.colors.gray[600]};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 11px;
   font-weight: 500;
@@ -891,7 +891,7 @@ const PrenomChip = styled.button<{ $active: boolean }>`
 
   &:hover {
     border-color: ${({ theme }) => theme.colors.navy};
-    color: ${({ $active, theme }) => $active ? '#fdfdfd' : theme.colors.navy};
+    color: ${({ $active, theme }) => $active ? theme.colors.white : theme.colors.navy};
   }
 `
 
@@ -921,7 +921,7 @@ const AddAllBtn = styled.button`
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   background: ${({ theme }) => theme.colors.navy};
-  color: #fdfdfd;
+  color: ${({ theme }) => theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 12px;
   font-weight: 600;
