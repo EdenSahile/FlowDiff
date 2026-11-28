@@ -9,12 +9,13 @@ import { login } from './helpers'
   bien que le contraste réel n'apparaît nulle part dans le code et qu'aucune
   relecture de source ne peut le mesurer. Seul un scan du rendu les trouve.
 
-  Deux exclusions, et elles sont limitées à ce que WCAG autorise :
+  Une seule exclusion, `iframe`, le lecteur YouTube des flash infos : son
+  markup appartient à YouTube, qui y laisse 9 violations, et les corriger est
+  hors de notre portée.
 
-  - `iframe` : le lecteur YouTube des flash infos. Son markup appartient à
-    YouTube, qui y laisse 9 violations. Les corriger est hors de notre portée.
-  - `[data-logotype]` : le « Diff » et la pastille « PRO » du logo FlowDiff.
-    WCAG 1.4.3 exempte le texte appartenant à un logo. Voir Wordmark.tsx.
+  Le logo n'est pas exclu. WCAG 1.4.3 l'aurait permis, un logotype étant
+  exempté, mais son or suit maintenant le thème et passe le seuil : autant le
+  vérifier comme le reste.
 
   Rien d'autre ne s'exclut. Une violation qui apparaît est à corriger, pas à
   ajouter ici.
@@ -68,7 +69,6 @@ async function scan(page: Parameters<typeof login>[0]) {
   return new AxeBuilder({ page })
     .withTags(TAGS)
     .exclude('iframe')
-    .exclude('[data-logotype]')
     .analyze()
 }
 
