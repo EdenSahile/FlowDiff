@@ -117,7 +117,7 @@ const ClearCartBtn = styled.button`
   flex-shrink: 0;
   align-self: center;
   transition: background .15s, color .15s;
-  &:hover { background: ${({ theme }) => theme.colors.error}; color: #fff; }
+  &:hover { background: ${({ theme }) => theme.colors.error}; color: ${({ theme }) => theme.colors.white}; }
   &:focus-visible { outline: 2px solid ${({ theme }) => theme.colors.error}; outline-offset: 2px; }
 `
 
@@ -160,7 +160,7 @@ const EbookFormatBadge = styled.span`
   align-items: center;
   gap: 4px;
   background: ${({ theme }) => theme.colors.navy};
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -346,7 +346,7 @@ const OPTag = styled.span`
 const OPTitle = styled.div`
   font-size: 13px;
   font-weight: 700;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -375,7 +375,7 @@ const OPDeleteBtn = styled.button`
   cursor: pointer;
   flex-shrink: 0;
   transition: background .15s, color .15s;
-  &:hover { background: rgba(255,255,255,0.22); color: #fff; }
+  &:hover { background: rgba(255,255,255,0.22); color: ${({ theme }) => theme.colors.white}; }
   &:focus-visible { outline: 2px solid rgba(255,255,255,0.8); outline-offset: 2px; }
 `
 
@@ -667,7 +667,7 @@ const StepperDot = styled.div<{ $active: boolean; $done: boolean }>`
   background: ${({ $active, $done, theme }) =>
     $done   ? theme.colors.success :
     $active ? theme.colors.navy   : theme.colors.gray[200]};
-  color: ${({ $active, $done }) => ($active || $done) ? '#fff' : '#9ca3af'};
+  color: ${({ $active, $done }) => ($active || $done) ? theme.colors.white : '#9ca3af'};
   z-index: 1;
   transition: background .2s, color .2s;
   flex-shrink: 0;
@@ -955,7 +955,7 @@ const ValidateBtn = styled.button`
   box-sizing: border-box;
   height: 52px;
   background: ${({ theme }) => theme.colors.navy};
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   border: none;
   border-radius: ${({ theme }) => theme.radii.lg};
   font-family: ${({ theme }) => theme.typography.fontFamily};

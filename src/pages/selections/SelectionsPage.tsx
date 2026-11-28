@@ -285,7 +285,7 @@ const ChevronBtn = styled.button<{ $side: 'left' | 'right' }>`
   transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
   &:hover {
     background: ${({ theme }) => theme.colors.navy};
-    color: #fff;
+    color: ${({ theme }) => theme.colors.white};
     box-shadow: 0 4px 20px rgba(30, 58, 95, 0.28);
     transform: translateY(-50%) scale(1.06);
   }
@@ -350,7 +350,7 @@ const TileLabel = styled.div`
 const TileName = styled.div`
   font-size: 13px;
   font-weight: 700;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   line-height: 1.25;
   text-shadow: 0 1px 6px rgba(0,0,0,0.6);
   display: -webkit-box;
@@ -395,7 +395,7 @@ const PrixBadge = styled.div`
   top: 8px;
   left: 8px;
   background: rgba(103, 25, 140, 0.90);
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-size: 9px;
   font-weight: 800;
   padding: 3px 7px;
@@ -507,7 +507,7 @@ const OPInfoTopRow = styled.div`
 
 const OPInfoTag = styled.div`
   background: rgba(0, 0, 0, 0.16);
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.10em;

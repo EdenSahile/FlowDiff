@@ -139,7 +139,7 @@ const ExportBtn = styled.button`
   white-space: nowrap;
   transition: background .15s, color .15s;
 
-  &:hover { background: ${({ theme }) => theme.colors.navy}; color: #fff; }
+  &:hover { background: ${({ theme }) => theme.colors.navy}; color: ${({ theme }) => theme.colors.white}; }
   &:active { opacity: 0.85; }
 `
 
@@ -182,7 +182,7 @@ const Table = styled.table`
 
 const Thead = styled.thead`
   background: ${({ theme }) => theme.colors.navy};
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
 `
 
 type ThProps = { $sortable?: boolean; $active?: boolean }
@@ -366,7 +366,7 @@ const PageBtn = styled.button<PageBtnProps>`
   background: ${({ $active, theme }) =>
     $active ? theme.colors.navy : theme.colors.white};
   color: ${({ $active, theme }) =>
-    $active ? '#fff' : theme.colors.gray[600]};
+    $active ? theme.colors.white : theme.colors.gray[600]};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 0.8125rem;
   font-weight: ${({ $active, theme }) =>
@@ -390,7 +390,7 @@ const PayBtn = styled.button`
   background: ${({ theme }) => theme.colors.navy};
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 0.75rem;
   font-weight: ${({ theme }) => theme.typography.weights.semibold};
@@ -487,7 +487,7 @@ const TabBtn = styled.button<{ $active: boolean }>`
   padding: 9px;
   border: none;
   background: ${({ $active, theme }) => $active ? theme.colors.navy : 'transparent'};
-  color: ${({ $active, theme }) => $active ? '#fff' : theme.colors.gray[600]};
+  color: ${({ $active, theme }) => $active ? theme.colors.white : theme.colors.gray[600]};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 0.8125rem;
   font-weight: 600;
@@ -542,7 +542,7 @@ const PayNowBtn = styled.button<{ $loading?: boolean; $success?: boolean }>`
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   background: ${({ $success, theme }) => $success ? theme.colors.success : theme.colors.navy};
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 0.9375rem;
   font-weight: 700;
@@ -611,7 +611,7 @@ const VirBtn = styled.button`
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   background: ${({ theme }) => theme.colors.navy};
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 0.9375rem;
   font-weight: 700;

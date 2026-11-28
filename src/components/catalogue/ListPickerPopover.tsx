@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import styled, { keyframes } from 'styled-components'
+import { theme } from '@/lib/theme'
 import type { Book } from '@/data/mockBooks'
 import { useWishlist } from '@/contexts/WishlistContext'
 import { useToast } from '@/contexts/ToastContext'
@@ -16,7 +17,7 @@ const Panel = styled.div<{ $top: number; $left: number }>`
   top: ${({ $top }) => $top}px;
   left: ${({ $left }) => $left}px;
   width: 268px;
-  background: #fff;
+  background: ${({ theme }) => theme.colors.white};
   border: 1.5px solid rgba(28, 58, 95, 0.14);
   border-radius: ${({ theme }) => theme.radii.lg};
   box-shadow: 0 8px 32px rgba(28, 58, 95, 0.18), 0 2px 8px rgba(28, 58, 95, 0.08);
@@ -48,7 +49,7 @@ const NameInput = styled.input`
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 12px;
   color: ${({ theme }) => theme.colors.navy};
-  background: #fff;
+  background: ${({ theme }) => theme.colors.white};
   outline: none;
   box-sizing: border-box;
   transition: border-color 0.15s;
@@ -101,7 +102,7 @@ const CheckCircle = styled.span<{ $checked: boolean }>`
 `
 
 const CheckMark = styled.span`
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-size: 10px;
   line-height: 1;
 `
@@ -159,7 +160,7 @@ const CreateInput = styled.input`
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 12px;
   color: ${({ theme }) => theme.colors.navy};
-  background: #fff;
+  background: ${({ theme }) => theme.colors.white};
   outline: none;
   transition: border-color 0.15s;
 
@@ -172,7 +173,7 @@ const CreateBtn = styled.button`
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   background: ${({ theme }) => theme.colors.navy};
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 12px;
   font-weight: 600;
@@ -330,7 +331,7 @@ export function ListPickerPopover({ book, anchorRect, onClose }: Props) {
             </CreateBtn>
           </CreateInputRow>
           {nameError && (
-            <span style={{ fontSize: 11, color: '#C0392B', paddingLeft: 2 }}>{nameError}</span>
+            <span style={{ fontSize: 11, color: theme.colors.error, paddingLeft: 2 }}>{nameError}</span>
           )}
         </CreateRow>
       </CreateArea>

@@ -505,14 +505,14 @@ const CustomizeBtn = styled.button<{ $primary?: boolean }>`
   padding: 6px 12px;
   font-size: 12px;
   font-weight: ${({ $primary }) => $primary ? 600 : 500};
-  color: ${({ $primary, theme }) => $primary ? '#fff' : theme.colors.gray[600]};
+  color: ${({ $primary, theme }) => $primary ? theme.colors.white : theme.colors.gray[600]};
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
   &:hover {
     background: ${({ $primary, theme }) => $primary ? theme.colors.primaryHover : 'white'};
     border-color: ${({ $primary, theme }) => $primary ? theme.colors.primaryHover : theme.colors.navy};
-    color: ${({ $primary, theme }) => $primary ? '#fff' : theme.colors.navy};
+    color: ${({ $primary, theme }) => $primary ? theme.colors.white : theme.colors.navy};
   }
 `
 
@@ -1122,11 +1122,11 @@ function ChartEvolution({
           {/* dot on compare curve */}
           {hoverCmpY !== null && (
             <circle cx={hoverX} cy={hoverCmpY} r="2.5"
-              fill={theme.colors.accent} stroke="#fff" strokeWidth="1" />
+              fill={theme.colors.accent} stroke={theme.colors.white} strokeWidth="1" />
           )}
           {/* dot on main curve */}
           <circle cx={hoverX} cy={hoverY} r="2.5"
-            fill={theme.colors.success} stroke="#fff" strokeWidth="1" />
+            fill={theme.colors.success} stroke={theme.colors.white} strokeWidth="1" />
           {/* tooltip bubble */}
           <rect x={tipX} y={tipY} width={tipW} height={tipH} rx={tipR} ry={tipR}
             fill={theme.colors.navy} opacity="0.92" />
@@ -1431,10 +1431,10 @@ const TopEdTotal = styled.div`
 
 /* ── Nouveautés du mois (panel) ── */
 const UNIVERSE_BADGE_COLOR: Record<string, { bg: string; text: string }> = {
-  'BD/Mangas':       { bg: '#EA580C', text: '#fff' },
-  'Littérature':     { bg: '#166534', text: '#fff' },
-  'Adulte-pratique': { bg: '#7C3AED', text: '#fff' },
-  'Jeunesse':        { bg: '#0369A1', text: '#fff' },
+  'BD/Mangas':       { bg: '#EA580C', text: theme.colors.white },
+  'Littérature':     { bg: '#166534', text: theme.colors.white },
+  'Adulte-pratique': { bg: '#7C3AED', text: theme.colors.white },
+  'Jeunesse':        { bg: '#0369A1', text: theme.colors.white },
 }
 
 const NovelScroll = styled.div`
@@ -1625,7 +1625,7 @@ const ReminderText = styled.div`
 
 const ReminderBtn = styled.button`
   background: ${({ theme }) => theme.colors.navy};
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   border: none;
   border-radius: ${({ theme }) => theme.radii.md};
   padding: 7px 14px;
@@ -2257,7 +2257,7 @@ export function HomePage() {
           <BilanHeader>
             <BilanTitleRow>
               <BilanTitle>Tableau de bord</BilanTitle>
-              <CustomizeBtn type="button" style={{ marginTop: '5px', color: '#2d3a4a', borderColor: '#2d3a4a' }} onClick={() => setCustomizerOpen(true)}>
+              <CustomizeBtn type="button" style={{ marginTop: '5px', color: theme.colors.navy, borderColor: theme.colors.navy }} onClick={() => setCustomizerOpen(true)}>
                 <IconLayout /> Personnaliser
               </CustomizeBtn>
             </BilanTitleRow>
@@ -2786,7 +2786,7 @@ export function HomePage() {
                     </NovelArrow>
                     <NovelScroll ref={novelRef}>
                       {nouveautes.map(book => {
-                        const badge = UNIVERSE_BADGE_COLOR[book.universe] ?? { bg: '#6B7280', text: '#fff' }
+                        const badge = UNIVERSE_BADGE_COLOR[book.universe] ?? { bg: '#6B7280', text: theme.colors.white }
                         return (
                           <MiniCard key={book.id} onClick={() => navigate(`/livre/${book.id}`)}>
                             <MiniCoverWrap>

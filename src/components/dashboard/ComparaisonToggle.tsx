@@ -14,7 +14,7 @@ const ToggleBtn = styled.button<{ $on: boolean }>`
   border-radius: ${({ theme }) => theme.radii.md};
   border: 1px solid ${({ $on, theme }) => $on ? theme.colors.navy : theme.colors.gray[200]};
   background: ${({ $on, theme }) => $on ? theme.colors.navy : 'white'};
-  color: ${({ $on, theme }) => $on ? '#fff' : theme.colors.gray[600]};
+  color: ${({ $on, theme }) => $on ? theme.colors.white : theme.colors.gray[600]};
   transition: background 0.12s, color 0.12s, border-color 0.12s;
 
   &:hover:not([aria-pressed="true"]) {

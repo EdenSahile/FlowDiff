@@ -71,7 +71,7 @@ const ItemText = styled.div`
 const Badge = styled.span`
   display: inline-block;
   background-color: ${({ theme }) => theme.colors.primary};
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-size: ${({ theme }) => theme.typography.sizes.xs};
   font-weight: ${({ theme }) => theme.typography.weights.bold};
   padding: 2px 8px;

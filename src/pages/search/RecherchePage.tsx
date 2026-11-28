@@ -343,7 +343,7 @@ const SearchCatalogBtn = styled.button`
   padding: 10px;
   border: 1.5px solid ${({ theme }) => theme.colors.gray[200]};
   border-radius: ${({ theme }) => theme.radii.lg};
-  background: #fff;
+  background: ${({ theme }) => theme.colors.white};
   color: ${({ theme }) => theme.colors.navy};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 13px;

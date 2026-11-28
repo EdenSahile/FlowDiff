@@ -68,7 +68,7 @@ const Tooltip = styled.div<{ $top: number; $left: number }>`
   left: ${({ $left }) => $left}px;
   transform: translateY(-100%) translateY(-6px);
   background: #1E3A5F;
-  color: #ffffff;
+  color: ${({ theme }) => theme.colors.white};
   font-size: 12px;
   line-height: 1.45;
   padding: 6px 10px;

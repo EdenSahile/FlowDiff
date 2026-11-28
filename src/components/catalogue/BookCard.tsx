@@ -89,7 +89,7 @@ const AParaitreBadge = styled.span`
   padding: 2px 8px;
   border-radius: ${({ theme }) => theme.radii.xl};
   background: #E65100;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 10px;
   font-weight: 500;
@@ -381,7 +381,7 @@ const TopVenteBadge = styled.span`
   padding: 3px 9px;
   border-radius: ${({ theme }) => theme.radii.md};
   background: ${({ theme }) => theme.colors.navy};
-  color: #fff;
+  color: ${({ theme }) => theme.colors.white};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 9px;
   font-weight: 700;

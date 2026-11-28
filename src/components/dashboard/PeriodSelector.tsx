@@ -49,7 +49,7 @@ const TabBtn = styled.button<{ $active: boolean }>`
   border-right: 1px solid ${({ theme }) => theme.colors.gray[200]};
   cursor: pointer;
   font-family: inherit;
-  color: ${({ $active, theme }) => $active ? '#fff' : theme.colors.gray[600]};
+  color: ${({ $active, theme }) => $active ? theme.colors.white : theme.colors.gray[600]};
   white-space: nowrap;
   transition: background 0.12s, color 0.12s;
 

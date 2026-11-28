@@ -164,7 +164,7 @@ const MonthBtn = styled.button<MonthBtnProps>`
   background: ${({ $selected, theme }) => $selected ? theme.colors.navy : 'transparent'};
   color: ${({ $selected, $disabled, theme }) =>
     $disabled ? theme.colors.gray[200] :
-    $selected  ? '#fff'                :
+    $selected  ? theme.colors.white                :
     theme.colors.gray[800]};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 0.8125rem;
@@ -205,7 +205,7 @@ const DayBtn = styled.button<DayBtnProps>`
   background: ${({ $selected, theme }) => $selected ? theme.colors.navy : 'transparent'};
   color: ${({ $selected, $own, $disabled, theme }) =>
     $disabled ? theme.colors.gray[200] :
-    $selected  ? '#fff'                :
+    $selected  ? theme.colors.white                :
     !$own      ? theme.colors.gray[400] :
     theme.colors.gray[800]};
   font-family: ${({ theme }) => theme.typography.fontFamily};
