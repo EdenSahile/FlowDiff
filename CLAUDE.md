@@ -144,10 +144,9 @@ D'où la règle : **une couleur de texte ne se déclare ni en `rgba` ni sous une
 
 `e2e/accessibilite.spec.ts` scanne les 21 routes avec axe-core et **exige zéro violation WCAG 2.1 AA**. Il a été ajouté après avoir relevé 112 violations de contraste qu'aucun des 614 tests Vitest ni des 414 tests Playwright ne voyait.
 
-Deux exclusions, et deux seulement :
+**Une seule exclusion** : l'`iframe` du lecteur YouTube des flash infos, dont le markup appartient à YouTube et porte 9 violations hors de notre portée.
 
-- l'`iframe` du lecteur YouTube des flash infos, dont le markup appartient à YouTube et porte 9 violations hors de notre portée ;
-- `[data-logotype]`, le « Diff » et la pastille « PRO » du logo, WCAG 1.4.3 exemptant le texte appartenant à un logo. L'orange de marque `#E89B2E` donne 2,29 sur blanc ; l'amener à 4,5 demanderait `#9C6000`, un brun nettement plus sombre, donc une décision de marque.
+Le logo n'est pas exclu. Il l'a été un temps, WCAG 1.4.3 exemptant le texte appartenant à un logo, puis son or est passé aux tokens du thème et il tient le seuil comme le reste.
 
 **Rien d'autre ne s'exclut. Une violation qui apparaît se corrige, elle ne s'ajoute pas à la liste.**
 
