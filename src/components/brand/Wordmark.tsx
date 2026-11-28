@@ -45,13 +45,17 @@ const Text = styled.span<{ $size: WordmarkSize; $onDark: boolean; $responsiveOnD
 `
 
 /*
-  Le logo garde une seule couleur quel que soit son fond, comme toute identité
-  de marque. `brand` donne 5,04 sur navy et 1,88 sur fond clair ; WCAG 1.4.3
-  exempte le texte appartenant à un logo, et le scan axe l'exclut par
-  l'attribut data-logotype porté ici.
+  Le logo porte l'or du thème, le même que partout ailleurs dans l'app, et le
+  garde quel que soit son fond : deux ors voisins se remarquaient, notamment
+  sur la page de connexion où le wordmark surplombe des chiffres en `accent`.
+
+  Il donne 5,22 sur navy et 2,21 sur fond clair. Le second est assumé : WCAG
+  1.4.3 exempte le texte appartenant à un logo ou à un nom de marque, et le
+  scan axe l'exclut par l'attribut data-logotype porté ici. L'exemption
+  s'arrête au logo, la baseline en dessous restant du texte courant.
 */
 const Diff = styled.span`
-  color: ${({ theme }) => theme.colors.brand};
+  color: ${({ theme }) => theme.colors.accent};
 `
 
 const ProTag = styled.span<{ $size: WordmarkSize }>`
@@ -63,8 +67,8 @@ const ProTag = styled.span<{ $size: WordmarkSize }>`
   border-radius: ${({ theme }) => theme.radii.sm};
   line-height: 1;
   flex-shrink: 0;
-  color: ${({ theme }) => theme.colors.brand};
-  border: ${({ $size }) => sizes[$size].tagBorder} solid ${({ theme }) => theme.colors.brand};
+  color: ${({ theme }) => theme.colors.accent};
+  border: ${({ $size }) => sizes[$size].tagBorder} solid ${({ theme }) => theme.colors.accent};
 `
 
 /*

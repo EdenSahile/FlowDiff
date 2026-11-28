@@ -80,7 +80,6 @@ Palette « Ardoise & Champagne ». Les valeurs ci-dessous sont celles de `theme.
 | Erreur, fond | `errorLight` | `#FDECEA` | Fond des badges d'erreur, porte `error` en texte |
 | Avertissement | `warning` | `#C2410C` | Stock limité, réimpression, alertes EDI, en transit |
 | Avertissement, fond | `warningLight` | `#FFF7ED` | Fond des badges d'avertissement, porte `warning` en texte |
-| Orange de marque | `brand` | `#E89B2E` | **Le logo et rien d'autre.** Exempté de contraste par WCAG 1.4.3 |
 | Erreur sur navy | `errorOnNavy` | `#FF8A8A` | Déconnexion dans la sidebar et le menu burger, seul rouge lisible sur navy |
 | Succès | `success` | `#226241` | Confirmations, disponibilité, indicateur d'offre |
 | Succès hover | `successHover` | `#1B5E20` | Survol des boutons verts |
@@ -148,9 +147,9 @@ D'où la règle : **une couleur de texte ne se déclare ni en `rgba` ni sous une
 Deux exclusions, et deux seulement :
 
 - l'`iframe` du lecteur YouTube des flash infos, dont le markup appartient à YouTube et porte 9 violations hors de notre portée ;
-- `[data-logotype]`, le « Diff » et la pastille « PRO » du wordmark, qui portent `brand`, l'orange de la marque. **WCAG 1.4.3 exempte le texte appartenant à un logo ou à un nom de marque**, précisément pour qu'une identité n'ait pas à être redessinée. L'exemption s'arrête au logo : la baseline qui le suit est du texte courant et reste vérifiée.
+- `[data-logotype]`, le « Diff » et la pastille « PRO » du wordmark. Ils portent `accent` quel que soit leur fond, donc 2,21 sur fond clair : **WCAG 1.4.3 exempte le texte appartenant à un logo ou à un nom de marque**, précisément pour qu'une identité n'ait pas à être redessinée. L'exemption s'arrête au logo, la baseline qui le suit étant du texte courant, et elle reste vérifiée.
 
-`brand` ne s'emploie que dans le logo. Partout ailleurs, l'or passe par `accent` sur fond sombre et `accentDark` sur fond clair.
+Le logo garde `accent` sur fond clair au lieu de passer à `accentDark` parce qu'un logo ne change pas de couleur avec son fond. Deux ors voisins se remarquaient, en particulier sur la page de connexion où le wordmark surplombe des chiffres en `accent`. C'est le seul endroit où l'or échappe à la règle « `accentDark` dès qu'il devient une lettre sur fond clair », et il le peut parce qu'il n'est pas du texte à lire mais une marque à reconnaître.
 
 **Rien d'autre ne s'exclut. Une violation qui apparaît se corrige, elle ne s'ajoute pas à la liste.**
 

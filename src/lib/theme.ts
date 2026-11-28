@@ -64,19 +64,6 @@ export const theme = {
       du 28 novembre 2026.
     */
     mutedOnNavy:  '#9EA4AC',
-    /*
-      Orange de la marque FlowDiff, réservé au logo et à rien d'autre.
-
-      Il donne 5,04 sur navy mais 1,88 sur fond clair, et c'est assumé : WCAG
-      1.4.3 exempte le texte qui fait partie d'un logo ou d'un nom de marque,
-      précisément pour qu'une identité n'ait pas à être redessinée. Le scan
-      axe l'exclut par l'attribut data-logotype que porte le wordmark.
-
-      L'exemption vaut pour le logo, pas pour ce qui l'entoure : la baseline
-      sous le wordmark est du texte courant et garde gray.600. Employer cet
-      orange ailleurs qu'en logo serait un défaut.
-    */
-    brand:        '#E89B2E',
 
     gray: {
       50:  '#F8F5EE',
