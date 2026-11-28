@@ -224,7 +224,7 @@ const ConnectedLabel = styled.div`
 
 const SyncLabel = styled.div`
   font-size: 0.75rem;
-  color: ${({ theme }) => theme.colors.gray[400]};
+  color: ${({ theme }) => theme.colors.gray[600]};
 `
 
 const MetaRow = styled.div`

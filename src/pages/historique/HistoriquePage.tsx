@@ -177,7 +177,7 @@ const RefBadge = styled.div`
   padding: 2px 10px;
   border-radius: 10px;
   background: ${({ theme }) => theme.colors.accent};
-  color: ${({ theme }) => theme.colors.white};
+  color: ${({ theme }) => theme.colors.navy};
   font-family: ${({ theme }) => theme.typography.fontFamily};
   font-size: 11px;
   font-weight: ${({ theme }) => theme.typography.weights.semibold};
@@ -360,7 +360,7 @@ const BookTypeTag = styled.span<{ $type: 'nouveaute' | 'fonds' }>`
   background-color: ${({ $type, theme }) =>
     $type === 'nouveaute' ? theme.colors.accentLight : theme.colors.navyLight};
   color: ${({ $type, theme }) =>
-    $type === 'nouveaute' ? theme.colors.accent : theme.colors.navy};
+    $type === 'nouveaute' ? theme.colors.accentDark : theme.colors.navy};
   letter-spacing: 0.02em;
   flex-shrink: 0;
 `

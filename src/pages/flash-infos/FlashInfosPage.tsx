@@ -559,7 +559,7 @@ function IconCartFI() {
 /* ── Couleurs univers : palette Forêt & Lin ── */
 const UNIVERSE_COLORS: Record<Universe, string> = {
   'Littérature':     theme.colors.success,   // vert forêt
-  'BD/Mangas':       theme.colors.accent,   // or
+  'BD/Mangas':       theme.colors.accentDark,   // or, en version lisible sur fond clair
   'Jeunesse':        '#4A8C6F',   // vert clair
   'Adulte-pratique': '#8B7355',   // brun lin
 }

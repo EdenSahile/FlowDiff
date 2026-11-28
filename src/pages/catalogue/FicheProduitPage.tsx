@@ -52,7 +52,7 @@ const LOREM_P2 =
 
 const UNIVERSE_STYLES: Record<string, { bg: string; color: string }> = {
   'Littérature':     { bg: '#E8EDF3', color: '#1C3252' },
-  'BD/Mangas':       { bg: '#FDEBD0', color: '#C04A00' },
+  'BD/Mangas':       { bg: '#FDEBD0', color: '#9A3C00' },
   'Jeunesse':        { bg: '#F5E8F8', color: '#7B2D8B' },
   'Adulte-pratique': { bg: theme.colors.successLight, color: theme.colors.success },
 }

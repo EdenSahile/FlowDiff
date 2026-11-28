@@ -239,7 +239,7 @@ const SectionTitle = styled.h2`
 
 const SectionCount = styled.span`
   font-size: ${({ theme }) => theme.typography.sizes.xs};
-  color: ${({ theme }) => theme.colors.gray[400]};
+  color: ${({ theme }) => theme.colors.gray[600]};
   font-weight: 600;
   background: ${({ theme }) => theme.colors.gray[100]};
   padding: 2px 8px;
@@ -1108,7 +1108,7 @@ function resolveSerieCoverBook(serie: Serie, books: Book[]): Book | undefined {
 ══════════════════════════════════════════════ */
 function HeroTile({ serie, coverBook, onClick }: { serie: Serie; coverBook?: Book; onClick: () => void }) {
   return (
-    <Tile onClick={onClick} aria-label={`Voir la sélection ${serie.nom}`}>
+    <Tile onClick={onClick} data-selection={serie.id}>
       <CoverWrapper>
         <BookCover
           isbn={coverBook?.isbn ?? ''}
