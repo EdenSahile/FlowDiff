@@ -46,6 +46,24 @@ const frenchDate = (iso: string) => {
   return `${day}/${month}/${year}`
 }
 
+// Un titre noté est commandé avant sa parution, ce que son libellé annonce.
+const isNoted = (id: string) => {
+  const orderDate = ORDERED.get(id)
+  const publication = CATALOGUE.get(id)?.publicationDate
+  return !!orderDate && !!publication && orderDate < publication
+}
+
+/*
+  Libellé attendu d'un repère de commande. Un seul endroit le dérive, sinon
+  la règle se recopie et diverge : le suffixe « (noté) » a été ajouté à la
+  page sans que ce fichier suive, et 2 tests sont tombés pour cette raison.
+*/
+const expectedOrderMark = (id: string) => {
+  const orderDate = ORDERED.get(id)
+  if (!orderDate) return 'Jamais commandé'
+  return `Commandé le ${frenchDate(orderDate)}${isNoted(id) ? ' (noté)' : ''}`
+}
+
 function tab(page: Page, label: string) {
   return page.getByRole('button', { name: label, exact: true })
 }
@@ -235,9 +253,7 @@ test.describe('Déjà commandé', () => {
     for (const id of ids) {
       const marker = page.locator(`[data-commande-pour="${id}"]`)
       await expect(marker).toHaveCount(1)
-      await expect(marker).toHaveText(
-        ORDERED.has(id) ? `Commandé le ${frenchDate(ORDERED.get(id)!)}` : 'Jamais commandé',
-      )
+      await expect(marker).toHaveText(expectedOrderMark(id))
     }
   })
 
@@ -246,7 +262,27 @@ test.describe('Déjà commandé', () => {
     test.skip(!alreadyOrdered, 'Aucun titre du classement n\'a été commandé.')
 
     await expect(page.locator(`[data-commande-pour="${alreadyOrdered}"]`))
-      .toHaveText(`Commandé le ${frenchDate(ORDERED.get(alreadyOrdered!)!)}`)
+      .toHaveText(expectedOrderMark(alreadyOrdered!))
+  })
+
+  /*
+    Le libellé porte « (noté) » quand la commande précède la parution : un
+    libraire note un titre à paraître des mois avant sa sortie, et sans cette
+    mention la date paraît incohérente.
+
+    L'univers du titre noté se déduit du catalogue, puis son onglet est
+    ouvert : sur l'onglet par défaut aucun titre noté n'est affiché, et le
+    test se sautait, donc ne vérifiait rien.
+  */
+  test('un titre commandé avant sa parution est marqué « noté »', async ({ page }) => {
+    const noted = [...ORDERED.keys()].find(id => isNoted(id) && CATALOGUE.has(id))
+    test.skip(!noted, 'Aucune commande de démonstration ne précède une parution.')
+
+    await tab(page, CATALOGUE.get(noted!)!.universe).click()
+    const marker = page.locator(`[data-commande-pour="${noted}"]`)
+    await expect(marker).toHaveCount(1)
+
+    await expect(marker).toContainText('(noté)')
   })
 
   /*
@@ -263,13 +299,24 @@ test.describe('Déjà commandé', () => {
     }
   })
 
+  /*
+    Le retour se lit avec expect.poll, et non par une lecture immédiate :
+    React re-rend après le clic, donc une lecture directe attrape parfois la
+    liste d'avant, ce qui faisait tomber le test sous charge.
+
+    Rien n'est affirmé sur l'état intermédiaire : le filtre ne retire quelque
+    chose que si la liste affichée contient un titre déjà commandé, ce qui
+    dépend de l'onglet et des données. C'est l'aller-retour qui est la
+    propriété vérifiable, et elle vaut dans les 2 cas.
+  */
   test('le filtre se désactive au second clic', async ({ page }) => {
     const before = (await shownBookIds(page)).length
+    const filtre = page.getByRole('button', { name: 'Jamais commandés' })
 
-    await page.getByRole('button', { name: 'Jamais commandés' }).click()
-    await page.getByRole('button', { name: 'Jamais commandés' }).click()
+    await filtre.click()
+    await filtre.click()
 
-    expect((await shownBookIds(page)).length).toBe(before)
+    await expect.poll(async () => (await shownBookIds(page)).length).toBe(before)
   })
 })
 
