@@ -242,7 +242,10 @@ function buildHtml(f: Facture): string {
     .toolbar { display: none !important; }
     .page-wrap { padding: 0; }
     .invoice { box-shadow: none; max-width: 100%; padding: 14mm 16mm 18mm; }
-    @page { size: A4 landscape; margin: 0; }
+    /* Portrait : une facture se lit en hauteur, et son tableau de lignes
+       tient dans les 210 mm de large. Le mot « landscape » sortait le
+       document en paysage. */
+    @page { size: A4 portrait; margin: 0; }
   }
 </style>
 </head>
