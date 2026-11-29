@@ -234,7 +234,7 @@ function buildHtml(f: Facture): string {
   .legal strong { color: #555; }
 
   /* ── Pied de page ── */
-  .page-footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid #ddd; font-size: 8.5px; color: #aaa; text-align: center; line-height: 1.7; }
+  .page-footer { margin-top: 12px; padding-top: 8px; border-top: 1px solid #ddd; font-size: 7px; color: #666; text-align: center; line-height: 1.4; }
 
   /* ── Print ── */
   @media print {
@@ -242,7 +242,10 @@ function buildHtml(f: Facture): string {
     .toolbar { display: none !important; }
     .page-wrap { padding: 0; }
     .invoice { box-shadow: none; max-width: 100%; padding: 14mm 16mm 18mm; }
-    @page { size: A4 landscape; margin: 0; }
+    /* Portrait : une facture se lit en hauteur, et son tableau de lignes
+       tient dans les 210 mm de large. Le mot « landscape » sortait le
+       document en paysage. */
+    @page { size: A4 portrait; margin: 0; }
   }
 </style>
 </head>
@@ -418,9 +421,7 @@ function buildHtml(f: Facture): string {
 
   <!-- Pied de page -->
   <div class="page-footer">
-    ${VENDEUR.raisonSociale} : ${VENDEUR.adresse}, ${VENDEUR.codePostal} ${VENDEUR.ville}<br>
-    Tél.&nbsp;: ${VENDEUR.telephone} : ${VENDEUR.email}<br>
-    SIRET&nbsp;: ${VENDEUR.siret} : N°&nbsp;TVA&nbsp;: ${VENDEUR.numTVA} : RCS ${VENDEUR.rcs} : Capital&nbsp;: ${VENDEUR.capital}
+    ${VENDEUR.raisonSociale} : ${VENDEUR.adresse}, ${VENDEUR.codePostal} ${VENDEUR.ville} : Tél.&nbsp;${VENDEUR.telephone} : ${VENDEUR.email} : SIRET&nbsp;${VENDEUR.siret} : N°&nbsp;TVA&nbsp;${VENDEUR.numTVA} : RCS&nbsp;${VENDEUR.rcs} : Capital&nbsp;${VENDEUR.capital}
   </div>
 
 </div>

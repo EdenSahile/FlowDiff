@@ -129,10 +129,12 @@ function buildLastOrderDates(orders: Order[]): Map<string, string> {
   return dates
 }
 
-function formatOrderMark(lastOrderDate: string | undefined): string {
+function formatOrderMark(lastOrderDate: string | undefined, publicationDate?: string): string {
   if (!lastOrderDate) return 'Jamais commandé'
   const [year, month, day] = lastOrderDate.split('-')
-  return `Commandé le ${day}/${month}/${year}`
+  const label = `Commandé le ${day}/${month}/${year}`
+  if (publicationDate && lastOrderDate < publicationDate) return `${label} (noté)`
+  return label
 }
 
 function getSection(books: Book[], type: 'nouveaute' | 'fonds', universe: TabView) {
@@ -623,7 +625,7 @@ function ListItem({
       <RowRight onClick={e => e.stopPropagation()}>
         <OrderMark $ordered={!!lastOrderDate} data-commande-pour={book.id}>
           {!lastOrderDate && <NeverOrderedDot aria-hidden="true" />}
-          {formatOrderMark(lastOrderDate)}
+          {formatOrderMark(lastOrderDate, book.publicationDate)}
         </OrderMark>
         <RowSales data-tendance-pour={book.id}>
           <TrendIcon trend={sales.trend} /> {sales.units.toLocaleString('fr-FR')} ex.
@@ -697,7 +699,7 @@ function TopSection({
                   data-commande-pour={book.id}
                 >
                   {!lastOrderDates.get(book.id) && <NeverOrderedDot aria-hidden="true" />}
-                  {formatOrderMark(lastOrderDates.get(book.id))}
+                  {formatOrderMark(lastOrderDates.get(book.id), book.publicationDate)}
                 </PodiumMark>
               </PodiumFooter>
             </CardWrapper>
