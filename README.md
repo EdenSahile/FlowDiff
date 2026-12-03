@@ -6,7 +6,7 @@
 <p>
   <img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white">
-  <img alt="Vite" src="https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white">
   <img alt="Démonstrateur" src="https://img.shields.io/badge/statut-d%C3%A9monstrateur-42556C">
 </p>
 
@@ -69,21 +69,44 @@ Concrètement, mon rôle sur ce produit :
 - **Discovery & cadrage** : définition du domaine, des personas (libraires), des règles métier et du périmètre.
 - **Spécification exécutable** : découpage en phases, critères d'acceptation, charte graphique et design system.
 - **Pilotage de l'IA** : rédaction de prompts précis, décomposition des tâches, revue de code, arbitrages techniques (stack, structure de données, sécurité).
-- **Qualité** : TypeScript strict, tests Vitest, vérification systématique avant de considérer une tâche « terminée ».
+- **Qualité** : TypeScript strict, 614 tests Vitest et 417 tests Playwright, scan d'accessibilité axe-core sur les 21 routes, vérification systématique avant de considérer une tâche « terminée ».
 
 > 🎙️ *La compétence démontrée : transformer une intention produit en logiciel fonctionnel en utilisant l'IA comme force de réalisation : du métier au déployé.*
 
 ---
 
+## ✅ Qualité et tests
+
+Chiffres relevés par exécution réelle (`npm run test`, `npx playwright test --list`), pas déclarés.
+
+| Suite | Volume | Ce qu'elle couvre |
+|---|---|---|
+| **Vitest** | 614 tests, 50 fichiers | Logique métier (remises, TVA, commandabilité, type de catalogue), composants, contextes |
+| **Playwright** | 417 tests, 28 fichiers | Les parcours libraire de bout en bout : catalogue, recherche, panier, commande, EDI, historique, listes, compte |
+| **Accessibilité** | 21 routes scannées | `e2e/accessibilite.spec.ts`, axe-core, **zéro violation WCAG 2.1 AA tolérée** |
+
+### Ce que le scan d'accessibilité a révélé
+
+Il a été ajouté après coup, et il a relevé **112 violations de contraste que ni les 614 tests Vitest ni les 417 tests Playwright ne voyaient**.
+
+La cause est instructive : une relecture du code ne peut pas les trouver. Une couleur déclarée en `rgba` est aplatie par le navigateur sur ce qu'il y a dessous, et une `opacity` posée sur un ancêtre produit le même effet à distance. La valeur réellement affichée n'apparaît nulle part dans la source.
+
+D'où la règle du projet : une couleur de texte ne se déclare ni en `rgba`, ni sous une `opacity`, ni en dur. Sur ce dépôt, **chaque couleur de texte écrite à la main dans un composant échouait au contraste AA, et chaque token du thème passait.** Une couleur choisie à l'œil est choisie pour son allure, jamais calculée contre son fond.
+
+Deux exclusions seulement : l'`iframe` du lecteur YouTube, dont le markup ne nous appartient pas, et le wordmark, que WCAG 1.4.3 exempte en tant que nom de marque. Rien d'autre ne s'exclut : une violation qui apparaît se corrige.
+
+---
+
 ## 🛠️ Stack technique
 
-- **Vite 5 + React 18** : SPA, **React Router v6**
+- **Vite 8 + React 18** : SPA, **React Router v6**
 - **TypeScript** (mode strict)
 - **Styled-components v6** : design system & thème centralisé (`src/lib/theme.ts`)
 - **Données locales** : catalogue mock et couvertures servies depuis `public/covers`
 - **Zod** : validation de toutes les entrées
 - **bcryptjs** : hachage des mots de passe (auth mock)
-- **Vitest** : tests unitaires (logique métier : calcul des totaux, commandabilité…)
+- **Tests** : **Vitest** (jsdom) pour l'unitaire, **Playwright** pour le bout en bout, **axe-core** pour l'accessibilité
+- **Aucune base de données, aucune API serveur** : tout ce qui s'affiche vient de fichiers embarqués, tout ce qui est retenu vit dans le `localStorage`
 - **Vercel** : configuration de déploiement statique présente ; aucun service serveur n'est utilisé
 
 ---
@@ -100,8 +123,9 @@ npm run dev      # http://localhost:5173
 ```
 
 ```bash
-npm run test     # lance la suite Vitest
-npm run build    # build de production (tsc + vite)
+npm run test      # 614 tests Vitest
+npm run test:e2e  # 417 tests Playwright
+npm run build     # build de production (tsc + vite)
 ```
 
 ---
@@ -135,4 +159,4 @@ Ces choix sont délibérés : l'objectif est de démontrer la **conception produ
 
 Projet réalisé par un **Product Owner spécialisé IA**, pour illustrer une approche *AI Product Builder* : concevoir et livrer un produit complet en pilotant l'intelligence artificielle.
 
-📬 *N'hésitez pas à me contacter pour échanger sur la démarche produit ou le pilotage de l'IA.*
+📬 Pour échanger sur la démarche produit ou le pilotage de l'IA : [LinkedIn](https://www.linkedin.com/in/edensahile/)
