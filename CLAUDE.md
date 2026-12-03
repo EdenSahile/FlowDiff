@@ -362,7 +362,6 @@ Deux ensembles existent dans le repo sans être compilés ni atteignables. Ne pa
 |---|---|---|
 | Back-office `/admin/*` | `src/admin/`, non routé | dépendait d'un backend. Ses services échouent si on les appelle, et ses identifiants ont été retirés de la source |
 | Chatbot Aidénia | `parked/aidenia/` | sa recherche de livres passait par Supabase. Voir son README pour le réveiller |
-| Formulaire d'avis | `parked/feedback/` | dernier endpoint public, envoi d'email sans limite de débit. Voir son README, qui liste les 4 points à corriger avant tout redéploiement |
 
 ---
 

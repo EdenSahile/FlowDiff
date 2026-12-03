@@ -489,14 +489,14 @@ Couvrir les utilitaires partagés (export CSV, schémas de validation Zod pour s
 | FLOW-RM-130 | contactSchema : sujet 2-200, message 10-2000, trimmed | `src/lib/formSchemas.ts:4-7` | `formSchemas.test.ts` : 6 tests |
 | FLOW-RM-131 | newsletterSchema : email valide, >= 1 newsletter | `src/lib/formSchemas.ts:9-12` | `formSchemas.test.ts` : 4 tests |
 | FLOW-RM-132 | cartQtySchema : entier entre 1 et 30 | `src/lib/formSchemas.ts:20-24` | `formSchemas.test.ts` : 6 tests |
-| FLOW-RM-133 | Feedback widget : limite 500 caractères | `parked/feedback/` | Reporté : composant parqué, plus dans `src/` |
-| FLOW-RM-134 | Feedback widget : détection automatique du nom de page | `parked/feedback/` | Reporté : composant parqué, plus dans `src/` |
+| FLOW-RM-133 | Feedback widget : limite 500 caractères | supprimé | Abandonné : composant retiré du dépôt |
+| FLOW-RM-134 | Feedback widget : détection automatique du nom de page | supprimé | Abandonné : composant retiré du dépôt |
 | FLOW-RM-135 | wishlistNameSchema : nom trimé, 1 à 50 caractères | `src/lib/formSchemas.ts:14` | `formSchemas.test.ts` : 5 tests |
 
 ### Hors périmètre
 
 - Logique de purge des contexts qui utilisent ces schémas (chaque lot couvre son propre context).
-- FLOW-RM-133 et 134 reportés : le FeedbackWidget a été déplacé dans `parked/feedback/` et n'est plus dans le build actif.
+- FLOW-RM-133 et 134 abandonnés : le FeedbackWidget a été supprimé du dépôt. Son historique reste dans git.
 
 ### Points à clarifier
 
