@@ -33,7 +33,7 @@
 
 | Regle | Ce qu'on verifie | Testable unitaire ? | Pourquoi | Comment |
 |---|---|---|---|---|
-| FLOW-RM-133 | Feedback widget : limite 500 caracteres | :no_entry: | Le composant est dans `parked/feedback/`, hors du build et hors de `tsconfig.json`. Il n'y a rien a tester tant qu'il n'est pas rebranche | Reporte, aucun test |
+| FLOW-RM-133 | Feedback widget : limite 500 caracteres | :no_entry: | Le composant a ete supprime du depot. Il n'y a rien a tester | Abandonne, aucun test |
 | FLOW-RM-134 | Feedback widget : detection automatique du nom de page | :no_entry: | Idem | Reporte, aucun test |
 
 ---

@@ -22,7 +22,7 @@ Commandes : `npx vitest run` et `npx playwright test --list`. Tous verts au mome
 La campagne de test par lots est terminée. Sur les 135 règles de la matrice de traçabilité de `lots-flowdiff.md` :
 
 - **7 sont caduques** : celles du LOT-12, qui couvrait le back-office, retiré du build.
-- **2 sont reportées** : FLOW-RM-133 et 134, le FeedbackWidget vivant dans `parked/feedback/` hors du build.
+- **2 sont abandonnées** : FLOW-RM-133 et 134, le FeedbackWidget ayant été supprimé du dépôt.
 - **Les 126 autres appartiennent à un lot traité.** Attention à la lecture : « lot traité » ne veut pas dire « règle testée automatiquement ». Les règles classées 🔴 dans leur inventaire reposent sur un scénario de smoke manuel, et c'est là que la campagne est inachevée (voir le point 2 de la dernière section).
 
 ## `src/lib/` (fonctions pures)
@@ -117,7 +117,7 @@ La discipline du projet est d'extraire la logique métier dans un module colocal
 
 `NewsletterPage.tsx` et `RdvPage.tsx` ne figurent plus ici : toutes deux supprimées, la première comme code mort, la seconde avec la fonctionnalité de rendez-vous.
 
-**Composants partagés couverts** (`src/components/`) : `BookCard` (7 tests, rendu), `CatalogueLoadState` (3), `CatalogueFilters` (2), `StockAlertModal` (8), `StockStatus` (6), `BackButton` (3), `ProtectedRoute` (4), `priceNet` (3), `isbnSearch` (3), `listCartActions` (16). Les 16 tests du `FeedbackWidget` ont disparu avec son déplacement dans `parked/feedback/`, et les 4 de `BookCardRow` avec la suppression du composant.
+**Composants partagés couverts** (`src/components/`) : `BookCard` (7 tests, rendu), `CatalogueLoadState` (3), `CatalogueFilters` (2), `StockAlertModal` (8), `StockStatus` (6), `BackButton` (3), `ProtectedRoute` (4), `priceNet` (3), `isbnSearch` (3), `listCartActions` (16). Les 16 tests du `FeedbackWidget` ont disparu avec sa suppression du dépôt, et les 4 de `BookCardRow` avec la suppression du composant.
 
 ## E2E (Playwright)
 
