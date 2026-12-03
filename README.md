@@ -10,7 +10,9 @@
   <img alt="Démonstrateur" src="https://img.shields.io/badge/statut-d%C3%A9monstrateur-42556C">
 </p>
 
-**🔑 Connexion de démonstration :** cliquer directement sur **Se connecter**.
+🔗 **[Démo live](https://flowdiff-demo-app.vercel.app/)**
+
+**🔑 Connexion de démonstration :** cliquer directement sur **Se connecter**, les identifiants sont pré-remplis.
  
  📸  ![Aperçu FlowDiff](docs/screenshots/dashboard.png)
 
@@ -113,7 +115,7 @@ Deux exclusions seulement : l'`iframe` du lecteur YouTube, dont le markup ne nou
 
 ## ▶️ Tester en 30 secondes
 
-**En ligne :** ouvre la démo → clique sur *Se connecter*.
+**En ligne :** [flowdiff-demo-app.vercel.app](https://flowdiff-demo-app.vercel.app/) → clique sur *Se connecter*.
 
 **En local :**
 
