@@ -34,6 +34,9 @@ import {
   BrandFooter,
   FormPanel,
   FormPanelInner,
+  DemoAccountBox,
+  DemoAccountTitle,
+  DemoAccountText,
 } from '@/components/auth/AuthLayout'
 
 /* ── Blocked modal ── */
@@ -114,6 +117,15 @@ function BlockedModal({ message, onClose }: { message: string; onClose: () => vo
   )
 }
 
+/*
+  Compte de démonstration, assumé. L'application est un front statique sans
+  backend : ces identifiants partent de toute façon dans le bundle, qui est
+  public, et ils n'ouvrent sur aucune donnée réelle. Les masquer et désactiver
+  les champs ne protégeait rien et laissait le visiteur emprunter un compte
+  sans savoir lequel ni pourquoi.
+*/
+const DEMO_ACCOUNT: LoginInput = { identifier: 'LIB001', password: 'Libraire123!' }
+
 /* ── Page ── */
 export function LoginPage() {
   const navigate = useNavigate()
@@ -121,7 +133,7 @@ export function LoginPage() {
   const { login } = useAuth()
   const from = getSafeRedirectPath((location.state as { from?: string } | null)?.from)
 
-  const [form, setForm] = useState<LoginInput>({ identifier: 'LIB001', password: 'Libraire123!' })
+  const [form, setForm] = useState<LoginInput>(DEMO_ACCOUNT)
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof LoginInput, string>>>({})
   const [serverError, setServerError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -211,18 +223,12 @@ export function LoginPage() {
           <AuthTitle>Connexion</AuthTitle>
           <AuthSubtitle>Accès réservé aux libraires professionnels.</AuthSubtitle>
 
-          <div style={{
-            background: '#FFF8E1',
-            border: '1px solid #FFD54F',
-            borderRadius: '6px',
-            padding: '10px 14px',
-            fontSize: '0.8125rem',
-            color: '#5D4037',
-            marginBottom: '4px',
-            lineHeight: 1.4,
-          }}>
-            Les identifiants sont pré-remplis. Cliquez directement sur le bouton de connexion.
-          </div>
+          <DemoAccountBox aria-labelledby="demo-account-title">
+            <DemoAccountTitle id="demo-account-title">Compte de démonstration</DemoAccountTitle>
+            <DemoAccountText>
+              Cette application est une démonstration sur données fictives. Les identifiants sont pré-remplis ci-dessous et volontairement visibles dans le code front : il n'y a ni backend ni donnée réelle à protéger.
+            </DemoAccountText>
+          </DemoAccountBox>
 
           {serverError && <AuthError role="alert">{serverError}</AuthError>}
 
@@ -230,14 +236,14 @@ export function LoginPage() {
             <Input
               id="identifier"
               label="Code client ou email"
-              type="password"
+              type="text"
               placeholder="Votre code client ou email"
               value={form.identifier}
               onChange={handleChange('identifier')}
               error={fieldErrors.identifier}
               autoComplete="off"
               autoFocus
-              disabled
+              readOnly
               onKeyDown={(e) => e.key === 'Enter' && handleSubmit(e)}
             />
 
@@ -252,7 +258,7 @@ export function LoginPage() {
                   onChange={handleChange('password')}
                   error={fieldErrors.password}
                   autoComplete="off"
-                  disabled
+                  readOnly
                   onKeyDown={(e) => e.key === 'Enter' && handleSubmit(e)}
                 />
               </PasswordWrapper>

@@ -46,6 +46,17 @@ export const StyledInput = styled.input<InputWrapperProps>`
           : 'rgba(255, 192, 0, 0.25)'};
   }
 
+  /*
+    Champ non modifiable. Le fond change, pas l'opacité du texte : une couleur
+    sous opacity n'a plus de contraste calculable, et navy sur gray.100 donne
+    9,48. Déclaré avant :disabled, que la spec CSS fait aussi matcher par
+    :read-only, pour qu'un champ désactivé garde son rendu plus atténué.
+  */
+  &:read-only {
+    background-color: ${({ theme }) => theme.colors.gray[100]};
+    cursor: default;
+  }
+
   &:disabled {
     background-color: ${({ theme }) => theme.colors.gray[100]};
     color: ${({ theme }) => theme.colors.gray[400]};
