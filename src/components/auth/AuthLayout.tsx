@@ -395,3 +395,27 @@ export const FormPanelInner = styled.div`
   max-width: 380px;
   min-width: 0;
 `
+
+/* ── Encart du compte de démonstration ── */
+
+export const DemoAccountBox = styled.section`
+  background: ${({ theme }) => theme.colors.accentLight};
+  border: 1px solid ${({ theme }) => theme.colors.accent};
+  border-radius: ${({ theme }) => theme.radii.lg};
+  padding: 14px 16px;
+  margin-bottom: ${({ theme }) => theme.spacing.md};
+  font-family: ${({ theme }) => theme.typography.fontFamily};
+`
+
+export const DemoAccountTitle = styled.h2`
+  font-size: ${({ theme }) => theme.typography.sizes.sm};
+  font-weight: ${({ theme }) => theme.typography.weights.bold};
+  color: ${({ theme }) => theme.colors.accentDark};
+  margin-bottom: 4px;
+`
+
+export const DemoAccountText = styled.p`
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: ${({ theme }) => theme.colors.gray[600]};
+`
