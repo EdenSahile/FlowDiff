@@ -1,4 +1,4 @@
-# Ce qui attend Eden
+# Dette technique
 
 Les points relevés en passant, hors du périmètre de la session qui les a trouvés. Rien ici n'est urgent ni cassé : ce sont des choses à nettoyer quand le moment s'y prête.
 
