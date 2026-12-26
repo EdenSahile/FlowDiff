@@ -1,6 +1,8 @@
 # Lots de travail de test FlowDiff
 
-18 lots couvrant les 134 règles identifiées dans `testing/audit-flowdiff.md`.
+> **Source des règles** : `docs/regles-metier.md`, qui a remplacé `testing/audit-flowdiff.md` comme inventaire des règles métier et poursuit la numérotation `FLOW-RM` à partir de 136. Ce fichier-ci reste le registre du rattachement règle → lot de test, et des règles devenues caduques.
+
+18 lots couvrant les 134 règles identifiées lors de l'audit initial, archivé dans `testing/audit-flowdiff.md`.
 
 ---
 

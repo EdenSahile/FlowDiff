@@ -10,6 +10,12 @@ Une condition qui change le comportement du système, et qu'une personne du mét
 
 Conséquence : les contraintes d'interface, de stockage et de format de fichier ne figurent pas dans les tableaux. Elles sont listées en fin de document, avec le motif de leur mise à l'écart, pour que tu puisses en rapatrier une si tu n'es pas d'accord.
 
+## Deux natures de règles, comptées séparément
+
+Les tableaux qui suivent ne portent que les **règles du métier du livre** : elles n'auraient aucun sens dans une autre application, et c'est ce qui leur donne leur valeur de preuve.
+
+Les **règles applicatives** sont en annexe, à la fin du document. Une longueur de mot de passe, une durée de session ou une taille maximale de message sont vraies de n'importe quelle application : elles sont conservées parce qu'elles existent et qu'elles sont testées, mais elles se comptent à part, et jamais avec les premières.
+
 ## Lecture des colonnes
 
 - **ID** : identifiant repris de l'inventaire existant, ou neuf à partir de 136.
@@ -50,6 +56,8 @@ Conséquence : les contraintes d'interface, de stockage et de format de fichier 
 | [ ] | FLOW-RM-027 | Un titre épuisé ou en rupture ne peut pas être commandé. | `src/lib/bookUtils.ts:96`, `:102-103` |
 | [ ] | FLOW-RM-030 | Un titre sur commande ou en réimpression demande une confirmation du libraire avant d'entrer au panier. | `src/lib/bookUtils.ts:101`, `src/components/catalogue/BookCard.tsx:576` |
 | [ ] | FLOW-RM-115 | Un titre en réimpression entre au panier en reliquat : il sera expédié plus tard. | `src/components/catalogue/BookCard.tsx:752` |
+| [ ] | FLOW-RM-112 | Un titre sur commande est commandé spécialement auprès de l'éditeur, sous 7 à 15 jours ouvrés. | `src/components/ui/StockStatus.tsx:29-31` |
+| [ ] | FLOW-RM-113 | Un titre en réimpression annonce son délai de retour quand l'éditeur l'a communiqué, et le dit non communiqué sinon. | `src/components/ui/StockStatus.tsx:32-34` |
 | [ ] | FLOW-RM-025 | Une nouveauté n'est jamais annoncée « sur commande » ni « en réimpression ». | `src/data/mockBooks.ts:1046-1053` |
 | [ ] | FLOW-RM-026 | Un titre à paraître n'a pas de statut de stock, puisqu'il n'est pas encore imprimé. | `src/data/mockBooks.ts:1057-1060` |
 | [ ] | FLOW-RM-060 | Le statut de stock annoncé au libraire est figé au moment où il met le titre au panier, et ne change plus ensuite. | `src/contexts/CartContext.tsx:39`, `:314` |
@@ -80,17 +88,14 @@ Conséquence : les contraintes d'interface, de stockage et de format de fichier 
 | [ ] | FLOW-RM-091 | Dans un message EDI, un auteur s'écrit nom puis prénom. | `src/lib/ediUtils.ts:294-309` |
 | [ ] | FLOW-RM-090 | Un titre trop long se découpe en tranches de 35 caractères dans le message EDI. | `src/lib/ediUtils.ts:312-329` |
 
-## Autres
+## Autres règles du métier du livre
 
 ### Comptes et accès
 
 | | ID | Règle | Source |
 |---|---|---|---|
-| [ ] | FLOW-RM-001 | Un libraire se connecte avec son code client ou son email, sans distinction de casse. | `src/contexts/AuthContext.tsx:64-69` |
 | [ ] | FLOW-RM-009 | À l'inscription, le code client doit exister et l'email fourni doit être celui enregistré pour ce code client. | `src/contexts/AuthContext.tsx:138-149` |
 | [ ] | FLOW-RM-011 | Il n'existe qu'un compte par code client. | `src/contexts/AuthContext.tsx:152-155` |
-| [ ] | FLOW-RM-014 | Un mot de passe fait au moins 8 caractères et contient une majuscule, un chiffre et un caractère spécial. | `src/lib/authUtils.ts:30-35` |
-| [ ] | FLOW-RM-005 | Une session dure 8 heures. | `src/lib/authUtils.ts:75` |
 | [ ] | FLOW-RM-020 | Le panier et l'historique appartiennent à la librairie, pas à la personne : 2 librairies ne voient jamais les données l'une de l'autre. | `src/contexts/CartContext.tsx:132-134`, `src/contexts/OrdersContext.tsx:12-14` |
 | [ ] | FLOW-RM-016 | La déconnexion conserve le panier et l'historique de la librairie. | `src/contexts/AuthContext.tsx:176-182` |
 
@@ -124,7 +129,6 @@ Conséquence : les contraintes d'interface, de stockage et de format de fichier 
 | | ID | Règle | Source |
 |---|---|---|---|
 | [ ] | FLOW-RM-100 | Un même titre ne figure jamais 2 fois dans une liste. | `src/contexts/WishlistContext.tsx:94` |
-| [ ] | FLOW-RM-135 | Une liste porte un nom non vide d'au plus 50 caractères. | `src/lib/formSchemas.ts:16-20` |
 
 ### Information du libraire
 
@@ -133,8 +137,25 @@ Conséquence : les contraintes d'interface, de stockage et de format de fichier 
 | [ ] | FLOW-RM-105 | Les nouveautés signalées au libraire sont les titres parus dans les 60 derniers jours. | `src/contexts/NotificationsContext.tsx:27`, `:55-59` |
 | [ ] | FLOW-RM-150 | Une sélection peut être signalée comme offre spéciale. | `src/data/mockSelections.ts:8`, `src/pages/selections/SelectionsPage.tsx:1123` |
 | [ ] | FLOW-RM-151 | Tout titre du catalogue est classable au top des ventes, pour qu'un classement ne puisse jamais se vider. | `src/pages/top-ventes/TopVentesPage.tsx:101-110` |
+
+---
+
+## Annexe : règles applicatives
+
+Ces règles sont vraies de n'importe quelle application qui gère des comptes et des formulaires. Elles existent, elles sont testées, et elles ne comptent pas dans les règles du métier du livre.
+
+| | ID | Règle | Source |
+|---|---|---|---|
+| [ ] | FLOW-RM-001 | On se connecte avec son identifiant ou son email, sans distinction de casse. | `src/contexts/AuthContext.tsx:64-69` |
+| [ ] | FLOW-RM-014 | Un mot de passe fait au moins 8 caractères et contient une majuscule, un chiffre et un caractère spécial. | `src/lib/authUtils.ts:30-35` |
+| [ ] | FLOW-RM-005 | Une session dure 8 heures. | `src/lib/authUtils.ts:75` |
+| [ ] | FLOW-RM-135 | Une liste porte un nom non vide d'au plus 50 caractères. | `src/lib/formSchemas.ts:16-20` |
 | [ ] | FLOW-RM-130 | Un message au service commercial porte un sujet de 2 à 200 caractères et un message de 10 à 2000 caractères. | `src/lib/formSchemas.ts:5-6` |
-| [ ] | FLOW-RM-131 | Une inscription à la newsletter demande au moins un univers. | `src/lib/formSchemas.ts:13` |
+| [ ] | FLOW-RM-131 | Une inscription à la newsletter demande au moins un choix. | `src/lib/formSchemas.ts:13` |
+
+Restent dans les tableaux du métier, bien qu'elles touchent au compte : la double vérification code client + email à l'inscription (FLOW-RM-009), l'unicité du compte par code client (FLOW-RM-011), l'isolation des données entre librairies (FLOW-RM-020) et la conservation du panier à la déconnexion (FLOW-RM-016). Ces 4 règles décrivent le rapport entre un compte et une librairie, qui est propre à un portail B2B, pas à une application quelconque.
+
+Un cas limite que je te laisse trancher : FLOW-RM-100, « un même titre ne figure jamais 2 fois dans une liste ». Le dédoublonnage d'une collection est générique, l'objet dédoublonné ne l'est pas. Je l'ai laissée dans le métier.
 
 ---
 
@@ -162,10 +183,9 @@ Rien ici n'est supprimé du projet : ces points existent et sont souvent testés
 
 | Écarté | Motif |
 |---|---|
-| La limite de 30 articles au panier (FLOW-RM-038, FLOW-RM-132) | `testing/decisions-flowdiff.md:372` la qualifie explicitement de « contrainte du mode démonstration, pas une limite métier ». C'est le seul point que j'écarte sur la foi d'une décision déjà prise, et c'est aussi le plus discutable : un vrai portail aurait bien une limite, mais ce ne serait pas celle-là. |
+| La limite de 30 articles au panier (FLOW-RM-038, FLOW-RM-132) | `testing/decisions-flowdiff.md:372` la qualifie explicitement de « contrainte du mode démonstration, pas une limite métier ». C'est le seul point que j'écarte sur la foi d'une décision déjà écrite. |
 | Les 2 étapes du tunnel de commande (FLOW-RM-050) | L'enchaînement des écrans, et le fait que l'étape vive dans l'URL. C'est du parcours d'interface. |
 | Le mode de transmission choisi au panier (FLOW-RM-052 à 054) | Déjà remplacé dans le code par la séparation entre le site et la simulation EDI. Plus d'emplacement. |
-| Les infobulles de statut de stock (FLOW-RM-112, FLOW-RM-113) | « Délai 7 à 15 jours ouvrés » est une information vraie et métier, mais la règle est l'affichage d'un texte, pas un changement de comportement. Candidate au rapatriement si tu considères le délai comme un engagement. |
 | Le tableau de bord configurable (FLOW-RM-107, FLOW-RM-108) | Mise en page, y compris l'interdiction de masquer la dernière carte visible. |
 | Le filtrage par période et ses comparatifs (FLOW-RM-109) | Outil de lecture des chiffres, pas règle de gestion. |
 | Les formats d'export CSV (FLOW-RM-123 à 126) | BOM, point-virgule, échappement des guillemets : contraintes de compatibilité Excel. |
@@ -177,5 +197,5 @@ Rien ici n'est supprimé du projet : ces points existent et sont souvent testés
 | Les offices (FLOW-RM-118, FLOW-RM-119) | La route `/offices` sert un écran « Bientôt disponible » et `src/data/mockOffices.ts` n'existe plus. |
 | Les rendez-vous (FLOW-RM-120 à 122) | Module supprimé du code. |
 | Le formulaire d'avis (FLOW-RM-133, FLOW-RM-134) | Composant supprimé du dépôt le 3 décembre 2026. |
-| Les libellés et les codes de la norme EDIFACT | Les correspondances de type de message, de statut et de code `BGM` sont du vocabulaire de la norme. J'ai gardé les 2 qui transforment vraiment une donnée, le découpage des titres et l'écriture des auteurs, mais elles restent les plus discutables de la section EDI. |
+| Les libellés et les codes de la norme EDIFACT | Les correspondances de type de message, de statut et de code `BGM` sont du vocabulaire de la norme. J'ai gardé les 2 qui transforment vraiment une donnée, le découpage des titres et l'écriture des auteurs. Elles restent dans la section EDI en attendant ton arbitrage. |
 | L'état « lu » des notifications (FLOW-RM-106) | Le fait qu'il ne survive pas à un rechargement est une limite d'implémentation, pas une intention. |
