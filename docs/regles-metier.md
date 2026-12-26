@@ -16,6 +16,8 @@ Les tableaux qui suivent ne portent que les **règles du métier du livre** : el
 
 Les **règles applicatives** sont en annexe, à la fin du document. Une longueur de mot de passe, une durée de session ou une taille maximale de message sont vraies de n'importe quelle application : elles sont conservées parce qu'elles existent et qu'elles sont testées, mais elles se comptent à part, et jamais avec les premières.
 
+**Le test qui tranche un cas limite** : cette règle existerait-elle dans une application d'un autre secteur ? Si oui, elle va en annexe. L'objet sur lequel elle porte n'y change rien : dédoublonner une liste de souhaits est le propre de toute liste de souhaits, même quand ce qu'elle contient est un livre.
+
 ## Lecture des colonnes
 
 - **ID** : identifiant repris de l'inventaire existant, ou neuf à partir de 136.
@@ -124,12 +126,6 @@ Les **règles applicatives** sont en annexe, à la fin du document. Une longueur
 | [ ] | FLOW-RM-110 | Une commande annulée ne compte ni dans le chiffre d'affaires ni dans les exemplaires, mais compte dans le taux d'annulation. | `src/data/mockDashboard.ts:297-309` |
 | [ ] | FLOW-RM-111 | La répartition des achats par univers totalise toujours 100 %. | `src/data/mockDashboard.ts:383-394` |
 
-### Listes de titres
-
-| | ID | Règle | Source |
-|---|---|---|---|
-| [ ] | FLOW-RM-100 | Un même titre ne figure jamais 2 fois dans une liste. | `src/contexts/WishlistContext.tsx:94` |
-
 ### Information du libraire
 
 | | ID | Règle | Source |
@@ -149,13 +145,14 @@ Ces règles sont vraies de n'importe quelle application qui gère des comptes et
 | [ ] | FLOW-RM-001 | On se connecte avec son identifiant ou son email, sans distinction de casse. | `src/contexts/AuthContext.tsx:64-69` |
 | [ ] | FLOW-RM-014 | Un mot de passe fait au moins 8 caractères et contient une majuscule, un chiffre et un caractère spécial. | `src/lib/authUtils.ts:30-35` |
 | [ ] | FLOW-RM-005 | Une session dure 8 heures. | `src/lib/authUtils.ts:75` |
+| [ ] | FLOW-RM-100 | Un même titre ne figure jamais 2 fois dans une liste. | `src/contexts/WishlistContext.tsx:94` |
 | [ ] | FLOW-RM-135 | Une liste porte un nom non vide d'au plus 50 caractères. | `src/lib/formSchemas.ts:16-20` |
 | [ ] | FLOW-RM-130 | Un message au service commercial porte un sujet de 2 à 200 caractères et un message de 10 à 2000 caractères. | `src/lib/formSchemas.ts:5-6` |
 | [ ] | FLOW-RM-131 | Une inscription à la newsletter demande au moins un choix. | `src/lib/formSchemas.ts:13` |
 
 Restent dans les tableaux du métier, bien qu'elles touchent au compte : la double vérification code client + email à l'inscription (FLOW-RM-009), l'unicité du compte par code client (FLOW-RM-011), l'isolation des données entre librairies (FLOW-RM-020) et la conservation du panier à la déconnexion (FLOW-RM-016). Ces 4 règles décrivent le rapport entre un compte et une librairie, qui est propre à un portail B2B, pas à une application quelconque.
 
-Un cas limite que je te laisse trancher : FLOW-RM-100, « un même titre ne figure jamais 2 fois dans une liste ». Le dédoublonnage d'une collection est générique, l'objet dédoublonné ne l'est pas. Je l'ai laissée dans le métier.
+FLOW-RM-100, le dédoublonnage d'une liste de souhaits, est ici par application du test ci-dessus : une liste de souhaits de n'importe quel secteur refuse elle aussi les doublons.
 
 ---
 
@@ -189,7 +186,7 @@ Rien ici n'est supprimé du projet : ces points existent et sont souvent testés
 | Le tableau de bord configurable (FLOW-RM-107, FLOW-RM-108) | Mise en page, y compris l'interdiction de masquer la dernière carte visible. |
 | Le filtrage par période et ses comparatifs (FLOW-RM-109) | Outil de lecture des chiffres, pas règle de gestion. |
 | Les formats d'export CSV (FLOW-RM-123 à 126) | BOM, point-virgule, échappement des guillemets : contraintes de compatibilité Excel. |
-| Les schémas de validation du stockage (FLOW-RM-049, FLOW-RM-101, FLOW-RM-127 à 129) | Ils décrivent la forme des données écrites dans le navigateur et ce qu'on purge quand elles sont corrompues. Technique. En revanche les contraintes de saisie que l'utilisateur rencontre (mot de passe, nom de liste, message de contact, code postal) sont restées dans les tableaux. |
+| Les schémas de validation du stockage (FLOW-RM-049, FLOW-RM-101, FLOW-RM-127 à 129) | Ils décrivent la forme des données écrites dans le navigateur et ce qu'on purge quand elles sont corrompues. Technique. En revanche les contraintes de saisie que l'utilisateur rencontre sont conservées : le code postal d'une adresse de livraison dans les tableaux du métier, le mot de passe, le nom de liste et le message de contact en annexe. |
 | La migration des numéros de commande (FLOW-RM-073) et les versions de données EDI | Nettoyage d'un stockage d'une version à l'autre. Invisible au métier. |
 | Les filtres de recherche, de prix et de genre (FLOW-RM-034, FLOW-RM-035, FLOW-RM-037) | Confort de navigation. La borne haute exclue d'une tranche de prix relève du filtre, pas du commerce. |
 | Les énumérations seules (FLOW-RM-022 à 024, FLOW-RM-070, FLOW-RM-071) | « Il existe 3 types de titres », « 4 univers », « 6 statuts de stock » : ce sont des vocabulaires, pas des conditions. Les règles qui s'appuient dessus sont bien dans les tableaux. Les 5 motifs de retour et les 4 états d'un retour y figurent malgré ce motif, parce que le libraire les choisit et les subit directement. |
