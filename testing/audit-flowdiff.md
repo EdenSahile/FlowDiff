@@ -1,5 +1,9 @@
 # Audit des règles métier FlowDiff
 
+> **Document remplacé.** L'inventaire des règles métier vit désormais dans `docs/regles-metier.md`, qui reprend les identifiants `FLOW-RM` de ce fichier et poursuit la numérotation à partir de 136. Ce document-ci ne fait plus autorité sur aucun identifiant : il est conservé pour son historique.
+>
+> `testing/lots-flowdiff.md` continue de rattacher ces identifiants aux lots de test et note les règles devenues caduques.
+
 > **Archive d'audit.** Les emplacements, règles et comptes de tests ci-dessous reflètent l'état lors de cet audit. Pour le code courant, consulter les inventaires et scénarios mis à jour : le tunnel ne contient plus d'étape de transmission, l'EDI est une simulation séparée et aucune intégration Supabase active n'existe.
 
 ## 1. Périmètre analysé
